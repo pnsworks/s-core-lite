@@ -10,6 +10,8 @@ Your AI assistant runs separately. **One source application and one shared core.
 The original PNS code is available under the [MIT License](LICENSE).
 Third-party notices remain in effect; see [notices/Lucide.txt](notices/Lucide.txt).
 
+![S Core Lite Kanban Board](docs/images/kanban-en.png)
+
 ## First start with an AI assistant
 
 1. On GitHub, choose **Code → Download ZIP**, extract the archive and open

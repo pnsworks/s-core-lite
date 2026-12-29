@@ -8,6 +8,8 @@ Một ứng dụng mã nguồn dùng chung lõi cho tiếng Việt và tiếng A
 công việc, tài liệu và Bộ nhớ AI cục bộ; bạn trò chuyện bằng ứng dụng AI riêng.
 Mã PNS thuộc giấy phép [MIT](LICENSE); giữ thông báo bản quyền bên thứ ba.
 
+![Bảng Kanban S Core Lite](docs/images/kanban-vi.png)
+
 ## Mở lần đầu với AI
 
 1. Trên GitHub, chọn **Code → Download ZIP**, giải nén rồi mở thư mục chứa
