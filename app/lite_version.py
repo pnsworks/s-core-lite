@@ -1,5 +1,5 @@
 import platform, sys
-VERSION='0.2.11'
+VERSION='0.2.12'
 SEQUENCE=17
 
 def platform_id():
