@@ -214,10 +214,10 @@
   }
   const prefs=button('',ownerDialog);prefs.id='lite-prefs';prefs.className='nav-item';prefs.setAttribute('aria-label',tr('Cài đặt','Settings'));
   prefs.innerHTML='<svg class="ico"><use href="#i-gear"/></svg><span class="nav-text">'+tr('Cài đặt','Settings')+'</span>';
-  const versionButton=element('div','Lite '+settings.version+tr(' · Bản cuối',' · Final version'));
+  const versionButton=element('div','Lite '+settings.version);
   versionButton.id='lite-version';
   versionButton.className='nav-item';
-  versionButton.title=tr('Dùng không thời hạn. Đã ngừng cập nhật và hỗ trợ.','No time limit. Updates and support have ended.');
+  versionButton.title=tr('Mã nguồn mở · Giấy phép MIT','Open source · MIT License');
   document.getElementById('sidebar').append(prefs,versionButton);
   function openManual(first=false){
     const d=modal(first?tr('Chào mừng đến với S Core Lite','Welcome to S Core Lite'):tr('Hướng dẫn sử dụng','User guide'));
