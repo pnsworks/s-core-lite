@@ -51,12 +51,15 @@ def configure(root=None):
 def main():
     parser=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     parser.add_argument('--data-dir',help='Explicit isolated data directory for tests')
-    parser.add_argument('--port',type=int,default=18777)
+    parser.add_argument('--port',type=int,default=None)
     parser.add_argument('--language', choices=('vi', 'en'), default='vi', help='Initial display and new-workspace rule language; existing rules are preserved')
     parser.add_argument('--no-browser',action='store_true')
     parser.add_argument('--self-check',action='store_true')
     parser.add_argument('--ready-file',help='Write runtime address for automated testing')
     args=parser.parse_args()
+    explicit_port = args.port is not None
+    if not explicit_port:
+        args.port = 18777
     root,workspace=configure(args.data_dir)
     import lite_instance
     import lite_data_version
@@ -340,7 +343,7 @@ def main():
         allow_reuse_address = os.name != 'nt'
     try: listener=LiteHTTPServer(('127.0.0.1',args.port),Handler)
     except OSError:
-        if '--port' in sys.argv or args.port==0:raise
+        if explicit_port:raise
         listener=LiteHTTPServer(('127.0.0.1',0),Handler)
     with listener as http:
         try:

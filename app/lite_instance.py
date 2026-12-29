@@ -12,7 +12,11 @@ def acquire(root,no_browser=False):
         handle.close()
         try:
             value=json.loads((Path(root)/'runtime.json').read_text());port=int(value['port'])
-            if not no_browser and 1024<=port<=65535:open_window('http://127.0.0.1:'+str(port))
+            if 1024 <= port <= 65535:
+                url = 'http://127.0.0.1:' + str(port)
+                print('S Core Lite:', url, flush=True)
+                if not no_browser:
+                    open_window(url)
         except (OSError,ValueError,KeyError):pass
         return None
     return handle
