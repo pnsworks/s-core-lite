@@ -1,0 +1,862 @@
+/* Tab Công việc — bảng cột để AI này làm tiếp việc của AI khác. Chỉ dùng biến màu có sẵn của app. */
+.tk-toolbar{flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.tk-toolbar .searchbox{min-width:220px}
+.tk-toolbar select{min-width:190px}
+.tk-toolbar select option{background-color:var(--surface);color:var(--ink)}
+.tk-toolbar .secondary{height:var(--toolbar-h,38px);border-radius:var(--toolbar-radius,var(--radius-sm,10px));padding:0 14px;font-size:var(--toolbar-font-size,13px);font-weight:var(--toolbar-font-weight,500)}
+.tk-rename-bar{display:grid;gap:8px;margin:0 0 16px}
+.tk-rename-bar.hidden{display:none}
+.tk-rename-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px;border:1px solid var(--line-subtle);background:var(--row-bg);border-radius:12px;font-size:13.5px;color:var(--ink)}
+.tk-rename-row>span{flex:1 1 260px;min-width:0}
+.tk-error{margin:0 0 16px;padding:12px 16px;border:1px solid var(--red-line);background:var(--red-soft);color:var(--state-err-ink);border-radius:12px;font-size:13.5px}
+.tk-board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(176px,1fr);gap:16px;overflow-x:auto;padding-bottom:16px;align-items:start}
+.tk-col{--tk-dot:var(--muted);background:var(--card-sunken-bg);border:1px solid var(--card-line);border-radius:16px;padding:12px;min-height:200px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,box-shadow .15s}
+.tk-col[data-status="dang_lam"]{--tk-dot:var(--purple)}
+.tk-col[data-status="lam_do"]{--tk-dot:var(--state-warn-dot)}
+.tk-col[data-status="cho_duyet"]{--tk-dot:var(--emphasis-solid)}
+.tk-col[data-status="xong"]{--tk-dot:var(--state-ok-dot)}
+.tk-col[data-status="dang_lam"] .tk-pill.tk-who,.tk-col[data-status="lam_do"] .tk-pill.tk-who{border-color:var(--purple-soft);background:var(--purple-soft);color:var(--purple)}
+.tk-col[data-status="dang_lam"].tk-over{border-color:var(--purple);box-shadow:0 0 0 3px var(--purple-soft)}
+.tk-col.tk-over{border-color:var(--emphasis-solid);box-shadow:0 0 0 3px var(--emphasis-bg)}
+.tk-col-head{display:flex;align-items:center;gap:8px;padding:2px 4px 4px}
+.tk-col-head i{width:9px;height:9px;border-radius:50%;background:var(--tk-dot);flex:none}
+.tk-col-head strong{font-size:13.5px;font-weight:700}
+.tk-col-head .tk-count {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--row-bg-alt);
+  color: var(--helper-ink);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tk-col-head .tk-count-warn {
+  padding-inline: 5px; /* Tính viền 1px vào đệm 6px để một chữ số vẫn tròn 20px. */
+  background: var(--notice-warn-bg);
+  color: var(--notice-warn-ink);
+  border: 1px solid var(--notice-warn-line);
+}
+.tk-col-sub{margin:-4px 4px 2px;font-size:11.5px;color:var(--ink-faint);line-height:1.4}
+.tk-drop-hint{border:1px dashed var(--line-emphasis);border-radius:12px;padding:18px 10px;text-align:center;color:var(--ink-faint);font-size:12.5px}
+.tk-card{background:var(--card-bg);border:1px solid var(--card-line);border-radius:12px;padding:12px 13px;cursor:pointer;display:grid;gap:7px;outline:none;transition:border-color .15s,transform .15s}
+.tk-card:hover,.tk-card:focus-visible{border-color:var(--emphasis-line)}
+.tk-card:focus-visible{outline:none;border-color:var(--focus-line);box-shadow:0 0 0 2px var(--focus-ring)}
+.tk-card.tk-dragging{opacity:.45;transform:scale(.98)}
+.tk-card.tk-archived{opacity:.6}
+.tk-card-top{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink-faint);font-weight:650}
+.tk-card-top .tk-time{margin-left:auto;font-weight:500}
+.tk-title{font-size:14px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.tk-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tk-pill{display:inline-flex;align-items:center;border:1px solid var(--chip-line);background:var(--chip-bg);color:var(--chip-ink);border-radius:var(--radius-pill,999px);box-sizing:border-box;min-height:22px;padding:2px 9px;font-size:11px;font-weight:650;white-space:nowrap;line-height:1.35;flex-shrink:0}
+.tk-pill.tk-who{border-color:var(--chip-owner-line);background:var(--chip-owner-bg);color:var(--chip-owner-ink)}
+.tk-pill.tk-warn{border-color:var(--notice-warn-line);background:var(--notice-warn-bg);color:var(--notice-warn-ink)}
+.tk-pill.tk-arch{border-color:var(--line-emphasis);color:var(--helper-ink)}
+.tk-pri{display:inline-flex;align-items:center;border-radius:var(--radius-pill,999px);box-sizing:border-box;min-height:22px;padding:2px 9px;font-size:11px;font-weight:700;white-space:nowrap;line-height:1.35;flex-shrink:0}
+.tk-pri-high{background:var(--red-soft);border:1px solid var(--red-line);color:var(--state-err-ink)}
+.tk-pri-low{background:var(--row-bg);border:1px solid var(--line-subtle);color:var(--helper-ink)}
+.tk-prog{height:6px;border-radius:999px;background:var(--row-bg-alt);overflow:hidden}
+.tk-prog i{display:block;height:100%;background:var(--state-ok-dot);border-radius:999px}
+.tk-prog-text{font-size:11.5px;color:var(--helper-ink)}
+.tk-hand{margin:0;font-size:12.5px;line-height:1.55;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.tk-hand b{color:var(--ink)}
+.tk-empty{border:1px dashed var(--line-emphasis);border-radius:16px;padding:40px 20px;text-align:center;color:var(--helper-ink)}
+.tk-empty h3{margin:0 0 8px;color:var(--heading-ink)}
+@media (max-width:720px){
+  .tk-board{grid-auto-columns:minmax(250px,84%)}
+}
+/* đợt 3: thêm nhanh, thu gọn cột Xong */
+.tk-quick-box{display:flex;flex-direction:column;flex-shrink:0}
+.tk-quick{margin:0}
+.tk-quick input{width:100%;height:40px;border:1px dashed var(--line-emphasis);border-radius:var(--radius-sm,10px);background:var(--field-ghost-bg);padding:0 12px;font-size:13px;color:var(--field-text);outline:none}
+.tk-quick input::placeholder{color:var(--ink-faint)}
+.tk-quick input:focus{border-style:solid;border-color:var(--focus-line);box-shadow:0 0 0 3px var(--focus-ring)}
+.tk-quick-btn{width:100%;height:40px;border:1px dashed var(--line-emphasis);border-radius:var(--radius-pill,999px);background:transparent;padding:0 12px;font-size:13px;color:var(--ink-faint);outline:none;cursor:pointer;display:flex;align-items:center;text-align:left;transition:all .18s ease}
+.tk-quick-btn:hover{border-style:solid;border-color:var(--line-strong);color:var(--text);background:var(--surface-2)}
+button.tk-quick-btn:focus,button.tk-quick-btn:focus-visible{outline:none}
+button.tk-quick-btn:focus-visible{border-style:solid;border-color:var(--focus-line)}
+.tk-f-hand-readonly{cursor:default;line-height:1.55;font-family:inherit}
+.tk-f-hand-readonly::placeholder{color:var(--ink-faint);font-style:normal;white-space:pre-wrap;opacity:0.75}
+.tk-meta .tk-pill{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+/* đợt 4: hộp thoại Thêm công việc gọn, phần phụ trong 'Thêm chi tiết' */
+.tk-extra{margin:0 0 6px}
+.tk-extra>summary{cursor:pointer;font-weight:650;font-size:13.5px;color:var(--btn-ink);margin:2px 0 16px;padding:4px 0;border-radius:8px}
+/* đợt 5: Thùng rác, cảnh báo ôm nhiều việc, khung hướng dẫn cho AI */
+.tk-danger{color:var(--ink-2)!important;border-color:var(--line-subtle)!important;background:var(--row-bg)!important;box-shadow:none!important;transition:all .18s ease!important;cursor:pointer}
+.tk-danger.tk-purge-all:not(:disabled){background:var(--btn-bg)!important;border-color:var(--btn-line)!important;color:var(--btn-delete-ink)!important}
+.tk-danger.tk-purge-all:disabled{opacity:.4;cursor:not-allowed;box-shadow:none!important;border-color:var(--btn-line)!important;color:var(--btn-ink-muted)!important;background:var(--btn-bg)!important;transform:none!important}
+.tk-danger:hover{background:var(--btn-delete-bg-hover)!important;border-color:var(--btn-delete-line-hover)!important;color:var(--btn-delete-ink)!important}
+.tk-danger:active{transform:scale(.97)!important}
+.tk-col-alert{margin:0 10px;padding:8px 10px;border:1px solid var(--amber-line);background:var(--amber-soft);color:var(--state-warn-ink);border-radius:10px;font-size:12px;line-height:1.45}
+.tk-trash-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}
+.tk-trash-head h3{margin:0;font-size:18px}
+.tk-trash-head p{margin:6px 0 0;color:var(--helper-ink);font-size:13.5px;line-height:1.55}
+.tk-trash-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:5px 12px;border:1px solid var(--card-line);border-radius:var(--radius-md,12px);background:var(--card-bg);margin-bottom:6px}
+.tk-trash-main{flex:1 1 240px;min-width:0;display:grid;gap:1px}
+.tk-trash-main strong{overflow-wrap:anywhere;font-size:13.5px;line-height:1.4}
+.tk-trash-main small{color:var(--ink-faint);font-size:11.5px;line-height:1.4}
+.tk-snack{position:fixed;left:var(--noidung-giua,50%);bottom:26px;transform:translateX(-50%);max-width:calc(var(--noidung-rong,100vw) - 32px);box-sizing:border-box;z-index:300;display:flex;gap:14px;align-items:center;background:var(--row-bg-alt);border:1px solid var(--line-emphasis);border-radius:var(--radius,16px);padding:12px 16px;box-shadow:var(--shadow);font-size:13.5px;max-width:calc(100vw - 32px)}
+/* đợt 6: thanh Hoàn tác nằm góc dưới bên trái, không che nút của hộp thoại */
+.tk-snack{left:24px;transform:none;bottom:24px}
+@media (max-width:720px){.tk-snack{left:12px;right:12px;bottom:12px;max-width:none}}
+/* đợt 7: thanh Hoàn tác giữa đáy khu vực bảng; vị trí ngang do tasks.js tính theo bề rộng thanh bên */
+.tk-snack{left:var(--noidung-giua,50%);transform:translateX(-50%);bottom:24px;max-width:calc(var(--noidung-rong,100vw) - 32px);box-sizing:border-box;}
+@media (max-width:720px){.tk-snack{left:12px!important;right:12px;transform:none!important;max-width:none;bottom:12px}}
+/* đợt 8: ô 'Kéo thẻ vào đây' luôn hiện ở cuối mỗi cột */
+.tk-drop-small{padding:10px;font-size:12px}
+.tk-col.tk-over .tk-drop-hint{border-color:var(--emphasis-solid);color:var(--notice-info-ink);background:var(--notice-info-bg)}
+/* đợt 9: các cột cao bằng nhau; ô 'Kéo thẻ vào đây' luôn cỡ nhỏ */
+.tk-board{align-items:stretch}
+/* đợt 10: cột Chờ Chủ sở hữu (câu hỏi cho Chủ sở hữu), nhắc tick hết bước */
+.tk-ask{border:1px solid var(--emphasis-line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.5;overflow-wrap:anywhere}
+.tk-ask b{color:var(--link-ink)}
+.tk-col[data-status="cho_duyet"] .tk-ask{border-color:var(--chip-info-line);background:transparent}
+.tk-col[data-status="cho_duyet"] .tk-ask b{color:var(--link-ink)}
+.tk-pill.tk-info{border-color:var(--chip-handoff-line);background:var(--chip-handoff-bg);color:var(--chip-handoff-ink)}
+/* đợt 11: dòng đầu thẻ luôn gọn một hàng */
+.tk-card-top span{white-space:nowrap}
+/* đợt 12: nhật ký không tràn, thông báo không khớp bộ lọc, nút bàn giao, thanh nút gọn trên điện thoại */
+.tk-log div{grid-template-columns:128px minmax(0,1fr)}
+.tk-log div>span{overflow-wrap:anywhere;min-width:0}
+.tk-nomatch{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px;padding:12px 16px;border:1px dashed var(--line-emphasis);border-radius:12px;color:var(--ink-2);font-size:13.5px}
+.tk-handoff-tools{justify-content:flex-start;gap:8px;flex-wrap:wrap}
+.tk-handoff-tools label{margin-right:auto}
+@media (max-width:720px){
+  .tk-actions{gap:8px;margin:0 -16px;padding:12px 16px}
+  .tk-actions .secondary,.tk-actions .primary{padding:8px 12px;font-size:13px;height:auto}
+  .tk-actions .tk-spacer{margin-right:0;width:100%}
+}
+/* đợt 13: chọn tất cả */
+.tk-card.tk-selectable{cursor:pointer}
+.tk-card.tk-selected{border-color:var(--selected-solid);background:var(--selected-bg);box-shadow:0 0 0 2px var(--selected-bg)}
+.tk-card.tk-selectable .tk-card-quick-btns,.tk-card.tk-selectable .tk-done-foot button,.tk-card.tk-selectable .tk-notice-btns,.tk-card.tk-selectable .tk-btn-stop,.tk-card.tk-selectable .tk-post-check-warning button,.tk-card.tk-selectable .tk-ask button,.tk-card.tk-selectable .tk-review-box button{pointer-events:none;opacity:.72}
+.tk-pick{width:16px;height:16px;border:2px solid var(--popup-line-strong);border-radius:50%;flex:none;position:relative;background:var(--popup-bg)}
+.tk-selected .tk-pick{background:var(--selected-solid);border-color:var(--selected-solid)}
+.tk-selected .tk-pick::after{content:"";position:absolute;inset:0;background:var(--accent-ink);-webkit-mask:var(--tick-check) center/100% 100% no-repeat;mask:var(--tick-check) center/100% 100% no-repeat}
+.tk-selbar{position:fixed;left:var(--noidung-giua,50%);transform:translateX(-50%);max-width:calc(var(--noidung-rong,100vw) - 32px);box-sizing:border-box;bottom:24px;z-index:250;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--row-bg-alt);border:1px solid var(--line-emphasis);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow);font-size:13.5px;max-width:calc(100vw - 32px)}
+@media (max-width:720px){.tk-selbar{left:12px!important;right:12px;transform:none!important;max-width:none;bottom:12px}}
+/* đợt 29 (2026-10-24): tối ưu 3 điểm trực quan — cột tự co theo nội dung + sticky header, thanh AI 1 dòng gọn gàng, nút Mở lại / Sửa tiếp & Nghiệm thu */
+.tk-board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(176px,1fr);gap:16px;overflow-x:auto;padding-bottom:16px;align-items:start}
+@media (max-width:960px){.tk-board{overflow-x:auto}}
+/* đợt 30 (2026-10-25): Cột tự co giãn theo nội dung, cột trống không bị kéo dài; tự động đo đạc vừa khít 5 ô công việc bằng JavaScript, trên 5 ô thì cuộn nội bộ; ô kéo thẻ vào đây khóa cố định ở đáy cột */
+.tk-col{
+  height:auto;
+  min-height:auto;
+  max-height:none;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  padding:10px 0;
+  gap:8px;
+  border-radius:16px;
+  background:var(--bg-elev);
+  border:1px solid var(--line-subtle);
+}
+.tk-col.tk-col-empty{background:color-mix(in srgb,var(--card-sunken-bg) 72%,transparent);border-style:dashed}
+.tk-col-sticky{
+  flex-shrink:0;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding:2px 10px 4px;
+  background:var(--card-sunken-bg);
+  border-bottom:1px solid color-mix(in srgb,var(--card-line) 65%,transparent);
+  border-radius:16px 16px 0 0;
+}
+.tk-col-cards{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:4px 10px;
+  scrollbar-gutter:auto;
+  scrollbar-width:none;
+}
+/* Pill nổi mảnh 5px (rê/kéo 6px, không đẩy cột) cho cả chuột lẫn trackpad, cân 2 lề 10px */
+.tk-col-cards::-webkit-scrollbar{
+  display:none;
+  width:0;
+  height:0;
+}
+.tk-col-sb{
+  position:absolute;
+  right:0;
+  width:10px;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .25s;
+  z-index:2;
+}
+.tk-col-sb.active{
+  pointer-events:auto;
+}
+.tk-board.tk-mouse-sb .tk-col-sb.active,.tk-col-sb.active.show,.tk-col-sb.active:hover,.tk-col-sb.active.drag{
+  opacity:1;
+}
+.tk-col-sb-thumb{
+  position:absolute;
+  right:2px;
+  top:0;
+  width:5px;
+  border-radius:999px;
+  background:var(--sb-thumb-sm);
+  cursor:pointer;
+  transition:background .15s,width .12s;
+}
+.tk-col-sb:hover .tk-col-sb-thumb,.tk-col-sb.drag .tk-col-sb-thumb{
+  width:6px;
+  background:var(--sb-thumb-sm-hover);
+}
+.tk-col-foot{
+  flex-shrink:0;
+  margin-top:auto;
+  padding:2px 10px 0;
+}
+.tk-card{
+  background:var(--card-bg);
+  border:1px solid var(--card-line);
+  border-radius:12px;
+  padding:10px 11px;
+  cursor:pointer;
+  display:grid;
+  gap:6px;
+  outline:none;
+  transition:border-color .15s,transform .15s;
+}
+.tk-card:hover,.tk-card:focus-visible{border-color:var(--emphasis-line)}
+.tk-card:focus-visible{outline:none;border-color:var(--focus-line);box-shadow:0 0 0 2px var(--focus-ring)}
+.tk-card.tk-dragging{opacity:.45;transform:scale(.98)}
+.tk-card.tk-archived{opacity:.6}
+.tk-card-top{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink-faint);font-weight:650}
+.tk-card-top .tk-time{margin-left:auto;font-weight:500}
+.tk-title{font-size:13.5px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.tk-meta{display:flex;gap:6px;flex-wrap:wrap}
+.tk-pill{display:inline-flex;align-items:center;border:1px solid var(--chip-line);background:var(--chip-bg);color:var(--chip-ink);border-radius:999px;padding:2px 8px;font-size:11px;font-weight:650;white-space:nowrap}
+.tk-pill.tk-who{border-color:var(--chip-owner-line);background:var(--chip-owner-bg);color:var(--chip-owner-ink)}
+.tk-pill.tk-warn{border-color:var(--notice-warn-line);background:var(--notice-warn-bg);color:var(--notice-warn-ink)}
+.tk-pill.tk-arch{border-color:var(--line-emphasis);color:var(--helper-ink)}
+.tk-pri{border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}
+.tk-pri-high{background:var(--red-soft);border:1px solid var(--red-line);color:var(--state-err-ink)}
+.tk-pri-low{background:var(--row-bg);border:1px solid var(--line-subtle);color:var(--helper-ink)}
+.tk-prog{height:5px;border-radius:999px;background:var(--row-bg-alt);overflow:hidden}
+.tk-prog i{display:block;height:100%;background:var(--state-ok-dot);border-radius:999px}
+.tk-prog-text{font-size:11px;color:var(--helper-ink)}
+.tk-hand{margin:0;font-size:12px;line-height:1.45;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.tk-hand b{color:var(--ink)}
+.tk-ai-bar{padding:16px;margin-bottom:16px;border-radius:var(--radius,16px)}
+.tk-ai-bar-main{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
+.tk-ai-bar-info{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:220px;flex:1}
+.tk-ai-bar-info strong{font-size:14px;color:var(--heading-ink);white-space:nowrap}
+.tk-ai-bar-info span{font-size:12.5px;color:var(--helper-ink);line-height:1.45}
+.tk-ai-bar-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tk-ai-bar-btns .primary,.tk-ai-bar-btns .secondary{height:36px;padding:0 14px;font-size:var(--toolbar-font-size,13px);border-radius:999px;white-space:nowrap}
+.tk-btn-ai-prompt{height:36px;border-radius:999px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;background:var(--btn-bg);border:1px solid var(--btn-line);color:var(--btn-ink);font-size:var(--toolbar-font-size,13px);font-weight:650;cursor:pointer;white-space:nowrap;box-shadow:none;transition:all .18s ease}
+.tk-btn-ai-prompt:hover{background:var(--btn-bg-hover);border-color:var(--btn-line-strong);color:var(--btn-ink-strong);box-shadow:none}
+.tk-btn-ai-prompt:active{transform:scale(.98)}
+.tk-btn-ai-prompt .tk-copy-ico{font-size:15px;line-height:1;display:inline-block;vertical-align:-1px;margin-right:2px;color:currentColor}
+.tk-btn-ai-prompt:hover .tk-copy-ico{color:currentColor}
+.tk-tech-panel{margin:0 0 12px;padding:12px 16px;border:1px solid var(--line-subtle);border-radius:var(--radius-md,12px);background:var(--surface)}
+.tk-tech-panel.hidden{display:none}
+.tk-review-box{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 9px;border-radius:12px;border:1px solid color-mix(in srgb,var(--emphasis-solid) 35%,var(--line-subtle));background:transparent}
+.tk-card-quick-btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tk-btn-approve{display:inline-flex!important;align-items:center!important;white-space:nowrap!important;flex-shrink:0!important;border-color:var(--green-line)!important;background:var(--btn-approve-bg)!important;color:var(--btn-approve-ink)!important;font-weight:650!important;padding:2px 9px!important;font-size:11.5px!important;border-radius:999px!important;line-height:1.35!important;height:auto!important;transition:background-color .16s ease,border-color .16s ease,transform .1s ease!important}
+.tk-btn-approve:hover:not(:disabled){background:color-mix(in srgb,var(--btn-approve-ink) 7%,var(--btn-approve-bg))!important;border-color:color-mix(in srgb,var(--btn-approve-ink) 20%,var(--green-line))!important;color:var(--btn-approve-ink)!important}
+.tk-btn-reopen{display:inline-flex!important;align-items:center!important;white-space:nowrap!important;flex-shrink:0!important;border-color:var(--amber-line)!important;background:var(--btn-warn-bg)!important;color:var(--btn-warn-ink)!important;font-weight:650!important;padding:2px 9px!important;font-size:11.5px!important;border-radius:999px!important;line-height:1.35!important;height:auto!important;transition:background-color .16s ease,border-color .16s ease,transform .1s ease!important}
+.tk-btn-reopen:hover:not(:disabled){background:color-mix(in srgb,var(--btn-warn-ink) 7%,var(--btn-warn-bg))!important;border-color:color-mix(in srgb,var(--btn-warn-ink) 20%,var(--amber-line))!important;color:var(--btn-warn-ink)!important}
+.tk-done-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding-top:6px;margin-top:2px;border-top:1px dashed var(--line-subtle)}
+.tk-reopen-banner{padding:12px 16px;border:1px solid var(--line-subtle);background:transparent;border-radius:12px;margin-bottom:16px}
+.tk-reopen-banner label{color:var(--label-ink)!important;font-weight:700}
+.tk-reopen-banner input{margin-top:6px}
+/* Tab Công việc: Thanh điều hướng (Segmented Control + Cụm hành động Tải lại / Thêm việc) */
+.tk-subnav-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.tk-subnav-bar .tk-view-switch{margin:0}
+.tk-view-switch{display:inline-flex;height:36.89px;box-sizing:border-box;padding:3px;border-radius:999px;background:var(--row-bg);border:1px solid var(--line-emphasis);gap:4px;margin:0 0 16px;align-items:center}
+.tk-subview-btn{height:100%;box-sizing:border-box;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--btn-ink);cursor:pointer;white-space:nowrap;transition:all .18s ease;line-height:1}
+.tk-subview-btn .ico{width:14px;height:14px;vertical-align:-1px;color:currentColor;flex:none}
+.tk-subview-btn:hover:not(.active){color:var(--btn-ink-strong);background:var(--btn-bg-hover)}
+.tk-subview-btn:active{transform:scale(.98)}
+.tk-subview-btn.active{background:var(--btn-bg-hover);border:1px solid var(--btn-line-strong);color:var(--btn-ink-strong);font-weight:650;box-shadow:0 1px 3px var(--shade-35)}
+.tk-subview-btn.active:hover{background:var(--btn-bg-hover);border-color:var(--btn-line-strong);color:var(--btn-ink-strong)}
+/* thẻ công việc không được rộng hơn cột; badge dài tự xuống dòng thay vì tràn */
+.tk-card{grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%}
+.tk-card>*{min-width:0}
+.tk-card-top{min-width:0}
+.tk-meta{min-width:0}
+.tk-meta .tk-pill{max-width:100%;flex-shrink:1}
+/* nút nghiệm thu gọn một hàng; bàn giao cũ trong hộp thoại */
+.tk-card-quick-btns{flex-wrap:nowrap;gap:5px}
+.tk-card-quick-btns .mini-btn{flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-oldhand summary{cursor:pointer;font-size:12.5px;color:var(--ink-2)}
+.tk-oldhand-list{display:grid;gap:8px;margin-top:8px}
+.tk-oldhand-item{font-size:12.5px;color:var(--ink-2);border:1px solid var(--card-line);border-radius:10px;padding:8px 10px;background:var(--card-sunken-bg)}
+.tk-oldhand-item time{color:var(--ink-faint)}
+.tk-oldhand-item pre{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;font:inherit}
+/* nút duyệt và nhãn nghiệm thu vừa cột hẹp: cùng một hàng nếu đủ chỗ, không đủ thì xuống hàng, không tràn thẻ */
+.tk-review-box{min-width:0;max-width:100%}
+.tk-waiting-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--state-warn-line) 30%, var(--line-subtle));
+  background: color-mix(in srgb, var(--amber-soft) 40%, var(--row-bg));
+  margin: 6px 0;
+  min-width: 0;
+  max-width: 100%;
+}
+.tk-waiting-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tk-waiting-reason {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  word-break: break-word;
+}
+.tk-waiting-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.tk-waiting-btns .mini-btn {
+  font-size: 11px!important;
+  font-weight: 650!important;
+  border-radius: 999px!important;
+  padding: 2px 9px!important;
+  min-height: 22px!important;
+  color: var(--btn-warn-ink)!important;
+  border-color: var(--amber-line)!important;
+  background: var(--btn-warn-bg)!important;
+}
+.tk-waiting-btns .mini-btn:hover {
+  filter: brightness(1.12);
+}
+.tk-card-quick-btns{flex-wrap:wrap;gap:5px;min-width:0;max-width:100%}
+.tk-card-quick-btns .mini-btn,.tk-card-quick-btns .tk-btn-reopen{flex:1 1 auto!important;min-width:0!important;flex-shrink:1!important;overflow:visible;white-space:nowrap!important;padding-left:6px!important;padding-right:6px!important;justify-content:center;text-align:center}
+/* nút đang chọn ở thanh chuyển Bảng Kanban / Nhật ký AI: viền xanh mảnh (màu nhấn của hệ thống), giữ nguyên nền */
+.tk-subview-btn.active,.tk-subview-btn.active:hover{border:1px solid var(--sel);color:var(--btn-ink-strong);font-weight:700;box-shadow:none}
+.tk-subview-btn:focus:not(:focus-visible){outline:none}
+/* màn nhỏ không tràn ngang */
+.tk-view-switch{max-width:100%}
+@media(max-width:640px){.tk-view-switch{flex-wrap:wrap;height:auto;border-radius:16px}.tk-subview-btn{min-height:32px}}
+@media(max-width:420px){.tk-subview-btn{padding:0 9px;gap:4px;font-size:12px;white-space:nowrap}.tk-subview-btn .ico{display:none}}
+/* nút Chốt Xong (bỏ vòng thở box-shadow để nút đồng bộ, không tạo vòng viền xanh dày) */
+.tk-btn-approve{animation:none!important;box-shadow:none!important}
+.tk-closed-by{display:inline-flex;align-items:center;font-size:11px;font-weight:600;color:var(--helper-ink);border:1px solid var(--line-subtle);border-radius:11px;padding:2px 9px;white-space:normal;max-width:100%;min-width:0;overflow-wrap:break-word;line-height:1.35}
+.tk-closed-by.tk-closed-wait{border-color:var(--amber-line);background:var(--amber-soft);color:var(--state-warn-ink)}
+/* khối Chờ Chủ sở hữu nghiệm thu: mọi khoảng cách cùng 6px (tag, nút Chốt Xong, nút Sửa thêm; mép khung = đệm 5px + viền 1px), bằng khoảng giữa các nhãn khác trong thẻ */
+.tk-review-box{gap:6px;padding:5px}
+.tk-card-quick-btns{gap:6px}
+/* cân đối Kanban theo một thang chung: khoảng cách 16px giữa các khối và giữa các cột, 8px giữa các thẻ, 6px bên trong thẻ; mọi viên thuốc nhỏ và nút nhỏ trong thẻ cùng cao tối thiểu 22px, chữ 11px, đậm 650 */
+.tk-card .tk-pill,.tk-card .tk-closed-by{box-sizing:border-box;min-height:22px;padding-left:9px;padding-right:9px;font-size:11px;font-weight:650;align-items:center}
+.tk-card .tk-card-quick-btns .mini-btn,.tk-card .tk-btn-reopen,.tk-card .tk-btn-approve{box-sizing:border-box;min-height:22px;padding-top:0!important;padding-bottom:0!important;font-size:11px!important;font-weight:650}
+.tk-card{padding:10px}
+.tk-done-foot{margin-top:0}
+.tk-drop-hint.tk-drop-small{box-sizing:border-box;min-height:38px;padding:0 10px;display:flex;align-items:center;justify-content:center}
+.tk-toolbar{margin-bottom:16px}
+.tk-toolbar.tk-filter-bar{margin-bottom:10px}
+.tk-action-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px;min-height:36px}
+.tk-action-views{display:flex;align-items:center;gap:10px}
+.tk-action-tools{display:flex;align-items:center;gap:10px;margin-left:auto}
+.tk-action-bar .secondary,.tk-action-bar .tk-action-btn{height:36px;border-radius:var(--radius-pill,999px);padding:0 16px;font-size:var(--toolbar-font-size,13px);font-weight:var(--toolbar-font-weight,500);display:inline-flex;align-items:center;justify-content:center;transition:all .15s ease}
+.tk-action-bar .secondary:hover,.tk-action-bar .tk-action-btn:hover{background:var(--btn-bg);border-color:var(--btn-line-strong)}
+#tk-select-btn.tk-select-active{border-color:var(--selected-solid)!important;color:var(--selected-solid)!important;background:var(--selected-bg)!important;font-weight:var(--toolbar-font-weight,500)!important}
+.tk-board{gap:16px;grid-auto-columns:minmax(170px,1fr)}   /* cột tối thiểu 170px để khoảng 16px vẫn vừa màn 1280px không bị cuộn ngang */
+.tk-toolbar select,.tk-toolbar input,.tk-toolbar .secondary{font-size:var(--toolbar-font-size,13px);font-weight:var(--toolbar-font-weight,500)}
+/* nút ✓ Chốt Xong N trên thanh Chọn nhiều cùng cỡ với các nút bên cạnh (đệm 7px 13px, chữ 12.5px, đậm 600), chỉ giữ màu xanh và nhịp thở */
+#tk-selbar .tk-btn-approve{padding:7px 13px!important;font-size:12.5px!important;font-weight:var(--toolbar-font-weight,500)!important;line-height:1.3!important;min-height:0}
+/* ô Chọn cả cột ở tiêu đề cột (chỉ hiện khi Chọn nhiều); cùng ô chọn .tk-pick của thẻ, 3 trạng thái: chưa chọn, một phần, hết */
+.tk-col-head:has(.tk-col-pick){gap:6px}
+.tk-col-head .tk-col-pick{display:inline-flex;align-items:center;justify-content:center;flex:none;margin:-2px -2px -2px -2px;padding:2px;border:0;border-radius:50%;background:transparent;cursor:pointer;color:inherit}
+.tk-col-pick:hover{background:var(--hover-bg)}
+.tk-col-pick:focus-visible{outline:2px solid var(--focus-line);outline-offset:1px}
+.tk-col-pick:hover .tk-pick{border-color:var(--emphasis-solid)}
+.tk-col-pick-all .tk-pick,.tk-col-pick-part .tk-pick{background:var(--emphasis-solid);border-color:var(--emphasis-solid)}
+.tk-col-pick-all .tk-pick::after{content:"";position:absolute;inset:0;background:var(--accent-ink);-webkit-mask:var(--tick-check) center/100% 100% no-repeat;mask:var(--tick-check) center/100% 100% no-repeat}
+.tk-col-pick-part .tk-pick::after{content:"";position:absolute;inset:0;background:var(--accent-ink);-webkit-mask:var(--tick-minus) center/100% 100% no-repeat;mask:var(--tick-minus) center/100% 100% no-repeat}
+/* thanh chọn nhiều kiểu Gmail trên đầu danh sách Lưu trữ và Thùng rác (căn thẳng trục ô tích) */
+.tk-trash-row .tk-col-pick{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0;margin:0;border:0;border-radius:50%;background:transparent;cursor:pointer;color:inherit}
+.tk-list-bar{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;width:max-content;max-width:100%;min-height:32px;margin:0 0 10px}
+.tk-board-selbar{margin:0}
+.tk-board-selbar>.tk-list-all,.tk-board-selbar .mini-btn,.tk-board-selbar .mini-btn.danger,.tk-board-selbar .mini-btn.tk-danger,.tk-board-selbar .tk-btn-approve{min-height:38px;height:38px;padding:0 14px;font-size:var(--toolbar-font-size,13px);font-weight:var(--toolbar-font-weight,500)!important;border-radius:var(--radius-pill,999px)!important}
+/* nút hành động và ô Chọn tất cả trong thanh chọn nhiều bo viên thuốc */
+.tk-board-selbar .mini-btn,.tk-board-selbar .mini-btn.danger,.tk-board-selbar .mini-btn.tk-danger,.tk-board-selbar .tk-btn-approve{border-radius:var(--radius-pill,999px)!important}
+.tk-board-selbar .tk-btn-approve{border-radius:var(--radius-pill,999px)!important;border-color:var(--green-line)!important;background:var(--btn-approve-bg)!important;color:var(--btn-approve-ink)!important;font-weight:var(--toolbar-font-weight,500)!important;font-size:var(--toolbar-font-size,13px)!important;min-height:38px!important;height:38px!important;padding:0 14px!important;line-height:1!important}
+.tk-board-selbar>.tk-list-all{padding:0 14px 0 11px}
+.tk-board-selbar>.tk-list-all.is-active,.tk-board-selbar>.tk-list-all span{color:var(--ink-2)!important;font-weight:var(--toolbar-font-weight,500)!important}
+.item-grid>.lib-list-bar{grid-column:1/-1;justify-self:start;margin:0 0 6px}
+.tk-list-bar>.tk-list-all{margin:0}
+.tk-list-bar .mini-btn,.tk-list-bar .mini-btn.danger,.tk-list-bar .mini-btn.tk-danger{min-height:32px;padding:0 12px;margin-left:0!important;border-radius:var(--radius-pill);font-size:12.5px;font-weight:var(--toolbar-font-weight,500);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.tk-list-bar .mini-btn .ico{width:14px;height:14px;flex:none}
+.tk-list-all .tk-col-pick{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;pointer-events:none}
+.tk-list-all{display:inline-flex;align-items:center;gap:8px;width:max-content;min-height:32px;box-sizing:border-box;margin:0 0 10px;padding:0 14px 0 12px;border-radius:var(--radius-pill,999px);border:1px solid var(--line-subtle);background:var(--row-bg);color:var(--ink-2);font-size:12.5px;font-weight:var(--toolbar-font-weight,500);line-height:1;cursor:pointer;user-select:none;transition:all .18s ease}
+.lib-list-all{padding:0 14px 0 20px!important}
+.tk-list-all:hover{background:var(--hover-bg-strong);border-color:var(--line-emphasis);color:var(--ink)}
+.tk-list-all:hover .tk-pick{border-color:var(--emphasis-solid)}
+.tk-list-all:active{transform:scale(.98)}
+.tk-list-all.is-active{background:var(--row-bg)!important;border-color:var(--line-subtle)!important;color:var(--ink-2)!important;font-weight:var(--toolbar-font-weight,500)!important}
+.tk-list-all.is-active:hover{background:var(--hover-bg-strong)!important;border-color:var(--line-emphasis)!important;color:var(--ink)!important}
+.tk-list-all span{font-weight:inherit}
+/* thanh chọn rộng theo nội dung để không bị mép phải màn hình bóp hẹp khi căn giữa (nhãn nút dài hơn không bị bẻ hai hàng ở màn 1280) */
+.tk-selbar{width:max-content}
+@media (max-width:720px){.tk-selbar{width:auto}}
+/* hai ô AI làm và AI rà soát */
+.tk-ai-same-warn{display:inline-flex;align-items:center;margin-left:6px;padding:1px 8px;border-radius:999px;border:1px solid var(--notice-warn-line);background:var(--notice-warn-bg);color:var(--notice-warn-ink);font-size:11px;font-weight:600;line-height:1.35}
+.tk-ai-same-warn.hidden{display:none}
+/* Lưu ý hệ thống, nút Áp dụng, Bỏ và Sửa thêm nhanh trên thẻ */
+.tk-system-notice{border:1px solid color-mix(in srgb,var(--state-warn-line) 40%,var(--line-subtle));background:transparent;color:var(--ink);border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.45;margin:6px 0;overflow-wrap:anywhere}
+.tk-system-notice b{color:var(--state-warn-ink)}
+.tk-notice-btns{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.tk-notice-btns .mini-btn{flex:1 1 auto;font-size:11px}
+.tk-inline-reopen{display:flex;gap:6px;margin-top:6px;width:100%}
+.tk-inline-reopen input{flex:1;min-width:0;height:26px;border:1px solid var(--field-line);border-radius:var(--radius-sm,10px);padding:0 8px;font-size:11.5px;background:var(--field-bg);color:var(--field-text);transition:border-color .18s ease,background-color .18s ease,box-shadow .18s ease}
+.tk-inline-reopen input:hover:not(:focus){border-color:var(--field-line-hover)}
+.tk-inline-reopen input:focus{outline:none;border-color:var(--focus-line);box-shadow:0 0 0 2px var(--focus-ring)}   /* ô sửa thêm về ô bo có viền */
+.tk-inline-reopen .mini-btn{height:26px;padding:0 10px;border-radius:var(--radius-pill,999px);font-size:11.5px}
+.tk-btn-apply{border-color:var(--emphasis-line)!important;background:var(--btn-suggest-bg)!important;color:var(--btn-suggest-ink)!important;font-weight:650!important}
+.tk-btn-approve:active:not(:disabled),.tk-btn-reopen:active:not(:disabled){transform:translateY(1px)}
+.tk-btn-discard{border-color:var(--btn-line)!important;background:var(--btn-bg)!important;color:var(--btn-ink)!important;transition:background-color .16s ease,border-color .16s ease,color .16s ease!important}
+.tk-btn-discard:hover:not(:disabled){background:var(--btn-bg-hover)!important;color:var(--btn-delete-ink)!important;border-color:var(--btn-line-strong)!important}
+.tk-pill.tk-ai-do,.tk-pill.tk-ai-review{border-color:transparent!important;background:var(--chip-bg);color:var(--chip-ink-strong)}
+/* chip Đội AI vs Thủ công & nút Dừng trên thẻ */
+.tk-pill.tk-pill-team{border-color:transparent!important;background:var(--chip-team-bg);color:var(--chip-team-ink);font-weight:700}
+.tk-btn-stop{background:var(--btn-bg);color:var(--btn-ink);border-color:var(--btn-line);padding:1px 6px;margin-left:4px;font-size:11px;font-weight:600;transition:background-color .16s ease,border-color .16s ease,color .16s ease}
+.tk-btn-stop:hover:not(:disabled){background:var(--btn-bg-hover);border-color:var(--btn-line-strong);color:var(--btn-delete-ink)}
+/* Cảnh báo đỏ sau gộp & nút Hoàn tác */
+.tk-post-check-warning{margin:6px 0;padding:6px 8px;background:transparent;border:1px solid var(--notice-danger-line);border-radius:var(--radius-sm,6px);color:var(--notice-danger-ink);font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;overflow:hidden}
+.tk-post-check-warning span{min-width:0;overflow-wrap:anywhere;word-break:break-word;line-height:1.4}
+.tk-post-check-warning .mini-btn{flex:none;white-space:nowrap;background:var(--state-err-dot);color:var(--ink-on-solid);border:none}
+.tk-post-check-warning .mini-btn:hover{background:var(--btn-danger-hover-solid)}
+.ag-applied-box{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:var(--row-bg);border:1px solid var(--line-subtle);border-radius:8px;margin-bottom:8px;font-size:12px}
+.ag-post-warn{margin-top:6px;padding:6px 10px;background:var(--notice-danger-bg);border:1px solid var(--notice-danger-line);border-radius:8px;color:var(--notice-danger-ink);font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;overflow:hidden}
+.ag-post-warn span{min-width:0;overflow-wrap:anywhere;word-break:break-word;line-height:1.4}
+.tk-pill.tk-pill-proj{background:var(--row-bg-alt);color:var(--ink-2);border-color:var(--line-emphasis);font-weight:600}
+.tk-ai-hidden{color:var(--helper-ink)!important;opacity:0.6!important}
+/* Kéo thả Kanban an toàn theo ma trận trạng thái & đổi màu viền theo đúng màu cột khi rê vào */
+.tk-col[data-status="xong"] .tk-card {
+  cursor: pointer;
+}
+.tk-col.tk-drop-allowed {
+  border: 1px dashed var(--line-emphasis);
+  transition: all .18s ease;
+}
+.tk-col.tk-drop-blocked {
+  opacity: 0.55;
+  filter: grayscale(0.2);
+  transition: all .18s ease;
+}
+.tk-col[data-status="cho_lam"].tk-over {
+  border: 1px solid var(--text-2);
+  box-shadow: 0 0 0 3px var(--line-emphasis);
+}
+.tk-col[data-status="cho_lam"].tk-over .tk-drop-hint {
+  border-color: var(--text-2);
+  color: var(--ink);
+  background: var(--row-bg-alt);
+}
+.tk-col[data-status="dang_lam"].tk-over {
+  border: 1px solid var(--purple);
+  box-shadow: 0 0 0 3px var(--purple-soft);
+}
+.tk-col[data-status="dang_lam"].tk-over .tk-drop-hint {
+  border-color: var(--purple);
+  color: var(--purple);
+  background: var(--purple-soft);
+}
+.tk-col[data-status="lam_do"].tk-over {
+  border: 1px solid var(--state-warn-line);
+  box-shadow: 0 0 0 3px var(--amber-soft);
+}
+.tk-col[data-status="lam_do"].tk-over .tk-drop-hint {
+  border-color: var(--state-warn-line);
+  color: var(--notice-warn-ink);
+  background: var(--notice-warn-bg);
+}
+.tk-col[data-status="cho_duyet"].tk-over {
+  border: 1px solid var(--emphasis-solid);
+  box-shadow: 0 0 0 3px var(--emphasis-bg);
+}
+.tk-col[data-status="cho_duyet"].tk-over .tk-drop-hint {
+  border-color: var(--emphasis-solid);
+  color: var(--notice-info-ink);
+  background: var(--notice-info-bg);
+}
+.tk-col[data-status="xong"].tk-over {
+  border: 1px solid var(--state-ok-line);
+  box-shadow: 0 0 0 3px var(--green-soft);
+}
+.tk-col[data-status="xong"].tk-over .tk-drop-hint {
+  border-color: var(--state-ok-line);
+  color: var(--notice-ok-ink);
+  background: var(--notice-ok-bg);
+}
+
+/* ==========================================================================
+ Chuẩn hóa viên thuốc, thứ tự nội dung và khoảng cách trên thẻ Kanban
+ (mọi cột, 13 và 17 inch) — Tuân thủ DESIGN.md hệ thống lưới 8pt
+ ========================================================================== */
+/* 1. Thẻ Kanban: padding 16px, gap 8px, bo góc 16px, bố cục cột linh hoạt */
+.tk-card {
+  padding: 16px !important;
+  gap: 8px !important;
+  border-radius: 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+/* 2. Tiêu đề thẻ: tối đa 3 dòng */
+.tk-title {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  margin: 0 !important;
+}
+/* 3. Bố cục hàng viên thuốc: dòng chảy tự nhiên, gap 8px, nối nhau từ trái sang phải */
+.tk-meta,.tk-row-notices,.tk-row-running {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  min-width: 0 !important;
+}
+/* 4. Quy chuẩn viên thuốc (Pill): cao 24px, chữ 12px, padding ngang 12px, bo tròn 999px, khe icon-chữ 6px */
+.tk-card .tk-pill,
+.tk-card .tk-pri,
+.tk-pill {
+  box-sizing: border-box !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  line-height: 22px !important;
+  padding: 0 12px !important;
+  gap: 6px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+  flex: none !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.tk-card .tk-pill .tk-hg {
+  width: 12px;
+  height: 12px;
+}
+/* Ẩn hoàn toàn viên Thủ công (mặc định thẻ vắng mặt nghĩa là thủ công) */
+/* 5. Màu sắc thống nhất:
+ - Tác tử / phụ trách (Phụ trách, AI làm, AI rà soát, Đội AI): cùng kiểu xanh nhạt soft blue
+ - Cột Đang làm không biến Phụ trách thành tím; giữ nguyên chuẩn xanh nhạt */
+.tk-card .tk-pill.tk-who,
+.tk-card .tk-pill.tk-ai-do,
+.tk-card .tk-pill.tk-ai-review,
+.tk-col[data-status="dang_lam"] .tk-pill.tk-who,
+.tk-col[data-status="lam_do"] .tk-pill.tk-who {
+  background: var(--chip-owner-bg) !important;
+  border: 1px solid var(--chip-owner-line) !important;
+  color: var(--chip-owner-ink) !important;
+  font-weight: 500 !important;
+}
+.tk-card .tk-pill.tk-pill-team {
+  background: var(--chip-team-bg) !important;
+  border: 1px solid var(--chip-team-line) !important;
+  color: var(--chip-team-ink) !important;
+  font-weight: 500 !important;
+}
+/* Dự án: viền trung tính, không chấm màu */
+.tk-card .tk-pill.tk-pill-proj {
+  background: var(--chip-bg) !important;
+  border: 1px solid var(--line-subtle) !important;
+  color: var(--chip-ink-strong) !important;
+}
+/* Nhãn công việc: viền 1px đồng bộ với các viên khác trên thẻ Kanban, chấm màu đã đăng ký hoặc chấm xám fallback */
+.tk-card .tk-pill.tk-pill-tag {
+  background: var(--chip-bg) !important;
+  border: 1px solid var(--line-subtle) !important;
+  color: var(--chip-ink-strong) !important;
+}
+.tk-tag-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  margin-right: 0;
+  vertical-align: middle;
+  background: var(--tag, var(--chip-default-tag));
+}
+.tk-card .tk-pill.tk-pill-more {
+  background: var(--chip-bg) !important;
+  border: 1px solid var(--line-subtle) !important;
+  color: var(--chip-ink-muted) !important;
+  font-weight: 600 !important;
+  cursor: help;
+}
+/* Ưu tiên: cao đỏ, thấp xám */
+.tk-card .tk-pri.tk-pri-high {
+  background: var(--red-soft) !important;
+  border: 1px solid var(--red-line) !important;
+  color: var(--state-err-ink) !important;
+  font-weight: 600 !important;
+}
+.tk-card .tk-pri.tk-pri-low {
+  background: var(--btn-bg) !important;
+  border: 1px solid var(--line-subtle) !important;
+  color: var(--btn-ink) !important;
+  font-weight: 500 !important;
+}
+/* Cảnh báo hổ phách */
+.tk-card .tk-pill.tk-warn {
+  border-color: var(--notice-warn-line) !important;
+  background: var(--notice-warn-bg) !important;
+  color: var(--notice-warn-ink) !important;
+}
+/* Trạng thái ổn xanh lá */
+.tk-card .tk-pill.tk-info {
+  border-color: var(--chip-handoff-line) !important;
+  background: var(--chip-handoff-bg) !important;
+  color: var(--chip-handoff-ink) !important;
+}
+/* 6. Khối hành động chân thẻ: bỏ space-between, xếp chảy từ trái sang phải */
+.tk-review-box {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+  padding: 6px 8px !important;
+  border-radius: 12px !important;
+  border: 1px solid color-mix(in srgb, var(--emphasis-solid) 35%, var(--line-subtle)) !important;
+  background: transparent !important;
+  margin-top: 4px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.tk-done-foot {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+  padding: 8px 0 0 0 !important;
+  margin-top: 4px !important;
+  border-top: 1px dashed var(--line-subtle) !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.tk-card-quick-btns {
+  display: flex !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+/* Nút thao tác trên thẻ: cao 32px theo DESIGN.md, chữ 12px, không giãn full bề rộng */
+.tk-card-quick-btns .mini-btn,
+.tk-card-quick-btns .tk-btn-reopen,
+.tk-card-quick-btns .tk-btn-approve,
+.tk-card-quick-btns .tk-btn-apply,
+.tk-card-quick-btns .tk-btn-discard,
+.tk-card .mini-btn {
+  flex: none !important;
+  width: auto !important;
+  box-sizing: border-box !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  line-height: 30px !important;
+  padding: 0 12px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+/* Huy hiệu cũ trong khối hành động: ẩn khi không dùng */
+/* Viên thuốc chuẩn 'Chủ sở hữu chốt xong' ở chân thẻ Xong (đồng bộ 100% theo góp ý của Chủ sở hữu) */
+.tk-closed-by {
+  box-sizing: border-box !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  line-height: 22px !important;
+  padding: 0 10px !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--green-line) !important;
+  background: var(--btn-approve-bg) !important;
+  color: var(--btn-approve-ink) !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  flex: none !important;
+  max-width: 100% !important;
+  box-shadow: none !important;
+}
+.tk-closed-by.tk-closed-wait {
+  color: var(--state-warn-ink) !important;
+  background: var(--amber-soft) !important;
+  border-color: var(--amber-line) !important;
+}
+/* Nút Chốt Xong & Sửa thêm: một kiểu duy nhất ở mọi bề rộng, bỏ vòng viền xanh dày */
+.tk-card .mini-btn:focus:not(:focus-visible),
+.tk-card-quick-btns button:focus:not(:focus-visible),
+.tk-btn-approve:focus:not(:focus-visible),
+.tk-btn-reopen:focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+.tk-card .mini-btn:focus-visible,
+.tk-card-quick-btns button:focus-visible,
+.tk-btn-approve:focus-visible,
+.tk-btn-reopen:focus-visible {
+  outline: 2px solid var(--focus-line) !important;
+  outline-offset: 2px !important;
+}
+/* 7. Dòng Bàn giao: tối đa 2 dòng ở mọi bề rộng */
+.tk-hand {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  overflow-wrap: anywhere !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+  margin: 0 !important;
+}
+/* ô Hiển thị (Bảng công việc / Đã lưu trữ / Đã xóa) ở đầu hàng lọc; nút Lưu trữ, Thùng rác cũ ẩn, Chọn nhiều nằm cuối hàng lọc */
+#tk-select-btn.hidden{display:none!important}
+#tk-select-btn.tk-select-active{border-color:var(--selected-solid)!important;color:var(--selected-solid)!important;background:var(--selected-bg)!important}
+/* tích thẳng trên thẻ (hiện khi rê chuột, thay chỗ giờ cập nhật); thanh chọn nằm yên trên hàng trên bảng kiểu Gmail */
+.tk-card{position:relative}
+.tk-card .tk-hover-pick{position:absolute;top:6px;right:8px;width:24px;height:24px;display:inline-grid;place-items:center;padding:0;border:0;border-radius:8px;background:var(--popup-bg);cursor:pointer;opacity:0;transition:opacity .12s ease;z-index:2}
+.tk-card:hover .tk-hover-pick,.tk-card .tk-hover-pick:focus-visible{opacity:1}
+.tk-card:hover .tk-card-top .tk-time{opacity:0}
+.tk-card .tk-hover-pick:hover .tk-pick{border-color:var(--emphasis-solid)}
+@media(hover:none){.tk-card .tk-hover-pick{opacity:1}.tk-card .tk-card-top .tk-time{opacity:0}}
+.tk-action-bar{display:flex;min-height:36px;margin:0 0 10px}
+.tk-action-bar .tk-action-tools{margin-left:auto;order:2}
+.tk-action-bar .tk-action-views{margin-left:0;order:1}
+.tk-action-bar .tk-board-selbar{position:static;transform:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:auto;max-width:100%;margin:0;padding:0;background:transparent;border:0;box-shadow:none}
+/* hàng tab Công việc bo viên thuốc (999px) đồng bộ */
+.tk-subnav-bar .tk-view-switch{border-radius:var(--radius-pill,999px)}
+.tk-subnav-bar .tk-subview-btn{border-radius:var(--radius-pill,999px)}
+/* ô chọn cả cột hiện khi rê chuột vào tiêu đề cột (thay chỗ số đếm), không cần vào chế độ chọn trước */
+.tk-col-head{position:relative}
+.tk-col-head .tk-col-pick.tk-col-hover{position:absolute;right:10px;top:50%;transform:translateY(-50%);margin:0;opacity:0;transition:opacity .12s ease}
+.tk-col-head:hover .tk-col-pick.tk-col-hover,.tk-col-head .tk-col-pick.tk-col-hover:focus-visible{opacity:1}
+.tk-col-head:has(.tk-col-hover):hover .tk-count{opacity:0}
+@media(hover:none){.tk-col-head .tk-col-pick.tk-col-hover{opacity:1}.tk-col-head:has(.tk-col-hover) .tk-count{opacity:0}}
+/* icon đồng hồ cát SVG thay ký tự ⚙ ⏳; xoay thật khi đang chạy */
+.tk-hg{width:14px;height:14px;vertical-align:-2px;flex:none;color:currentColor}
+.tk-hg-spin{animation:tk-hg-flip 1.8s ease-in-out infinite}
+@keyframes tk-hg-flip{0%,25%{transform:rotate(0)}75%,100%{transform:rotate(180deg)}}
+@media(prefers-reduced-motion:reduce){.tk-hg-spin{animation:none}}
+/* thẻ AI giữ thủ công và lần sửa x/N */
+.tk-hold-idle{color:var(--state-warn-ink)}
+.ag-round{border-bottom:1px dotted currentColor;cursor:help}
+.ag-hold-idle{color:var(--state-warn-ink)}
+.ag-hold-box .tk-hg{vertical-align:-2px}
+/* số đếm trên tab Lưu trữ / Thùng rác đồng bộ màu chữ phụ dịu và tabular-nums (không bọc pill trong pill) */
+.tk-subview-count{color:var(--toolbar-badge-color,var(--muted));font-weight:var(--toolbar-badge-font-weight,500);font-variant-numeric:tabular-nums;line-height:1}
+.tk-subview-count.hidden{display:none}
+.tk-subview-btn.active .tk-subview-count,#tk-trash-btn.tk-view-active .tk-subview-count,#tk-arch-btn.tk-view-active .tk-subview-count{color:var(--tab-active-ink);font-weight:var(--toolbar-badge-font-weight,500)}
+/* Mục đang chọn ở hàng tab Công việc và nút Lưu trữ CV / Thùng rác CV: nền xanh dương nhạt theo chuẩn bộ (accent-soft), bỏ viền xanh ngọc; focus chỉ hiện khi bấm bàn phím */
+.tk-subview-btn.active,.tk-subview-btn.active:hover,#tk-trash-btn.tk-view-active,#tk-arch-btn.tk-view-active,#tk-trash-btn.tk-view-active:hover,#tk-arch-btn.tk-view-active:hover{background:var(--tab-active-bg)!important;border:1px solid var(--tab-active-line)!important;color:var(--tab-active-ink)!important;font-weight:700!important;box-shadow:none!important}
+.tk-ai-bar-btns button.is-open .uni-caret{color:var(--caret-open)}
+#tk-board-wrap.tk-ai-panel-open #tk-board,#tk-board-wrap.tk-ai-panel-open #tk-nomatch,#tk-board-wrap.tk-ai-panel-open .tk-action-tools{display:none!important}
+.tk-action-btn:focus:not(:focus-visible){outline:none}
+.tk-action-btn .ico{width:14px;height:14px;flex:none;color:currentColor}   /* biểu tượng Lucide có sẵn, cùng cỡ 14px và khoảng cách 6px với thanh mục con */
+#tk-arch-btn,#tk-trash-btn{gap:6px}
+/* Cột trống ẩn .tk-col-cards:empty và căn ô 'Kéo thẻ vào đây' lên ngang hàng '+ Thêm CV mới…' */
+.tk-col-cards:empty{display:none}
+.tk-col-cards:empty~.tk-col-foot{padding:4px 10px 2px}
+.tk-drop-hint.tk-drop-small{min-height:40px}
+/* Rê chuột hiện ô tick bên trái trên thẻ (trước CV-xxx) và đầu cột (trước chấm màu) không làm mất giờ/.tk-count */
+.tk-card-top>span:not(.tk-time):not(.tk-pick){flex-shrink:0}
+.tk-card-top .tk-time{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tk-card .tk-hover-pick{position:static;top:auto;right:auto;width:0;height:16px;padding:0;margin:0 -8px 0 0;border:0;border-radius:50%;background:transparent;display:inline-flex;align-items:center;justify-content:center;flex:none;overflow:hidden;opacity:0;pointer-events:none;transition:width .14s ease,margin-right .14s ease,opacity .12s ease}
+.tk-card:hover .tk-hover-pick,.tk-card .tk-hover-pick:focus-visible{width:16px;margin-right:-2px;opacity:1;pointer-events:auto}
+.tk-card .tk-hover-pick:focus-visible{outline:none}
+.tk-card .tk-hover-pick:focus-visible .tk-pick{border-color:var(--focus-line);box-shadow:0 0 0 2px var(--focus-ring)}
+.tk-card:hover .tk-card-top .tk-time{opacity:1}
+.tk-col-head strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tk-col-sticky{position:relative}
+.tk-col-sticky::before{content:"";position:absolute;left:0;right:0;top:-10px;height:12px}
+.tk-col-head .tk-col-pick{order:-1;margin:-2px}
+.tk-col-head .tk-col-pick.tk-col-hover{position:static;right:auto;top:auto;transform:none;width:0;height:20px;padding:0;margin:0 -6px 0 0;overflow:hidden;opacity:0;pointer-events:none;transition:width .14s ease,margin .14s ease,padding .14s ease,opacity .12s ease}
+.tk-col-sticky:hover .tk-col-pick.tk-col-hover,.tk-col-head .tk-col-pick.tk-col-hover:focus-visible{width:20px;margin:-2px;padding:2px;opacity:1;pointer-events:auto}
+.tk-col-sticky:hover .tk-col-head:has(.tk-col-hover) .tk-count,.tk-col-head:has(.tk-col-hover):hover .tk-count,.tk-col-head:has(.tk-col-hover:focus-visible) .tk-count{opacity:1}
+@media(hover:none){
+  .tk-card .tk-hover-pick{width:16px;margin-right:-2px;opacity:1;pointer-events:auto}
+  .tk-card .tk-card-top .tk-time{opacity:1}
+  .tk-col-head .tk-col-pick.tk-col-hover{width:20px;margin:-2px;padding:2px;opacity:1;pointer-events:auto}
+  .tk-col-head:has(.tk-col-hover) .tk-count{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .tk-card .tk-hover-pick,.tk-col-head .tk-col-pick.tk-col-hover{transition:none}
+}
+/* Đồng bộ lề bao quanh cột Kanban đều 10px (trên/dưới/trái/phải), giữ khe giữa các thẻ 8px */
+.tk-col-sticky+.tk-col-cards{margin-top:-2px}
+.tk-col-cards:empty~.tk-col-foot{padding:2px 10px 0}
+.tk-col-cards:not(:empty)~.tk-col-foot{padding-top:0;margin-top:-2px}
+/* Khôi phục con trỏ bàn tay (pointer) đồng bộ toàn bộ cho thẻ Kanban, nút bấm và hộp thoại CV (gỡ ghi đè cursor:default của ) */
+#tasks-page .tk-list-all .tk-col-pick{pointer-events:auto}
+/* Ẩn vòng tròn tích trong nút Chọn tất cả (#tk-board-selbar > .tk-list-all) lúc chưa rê/chưa chọn; rê vào viên thuốc hoặc khi .is-active mới trượt hiện ra */
+#tasks-page .tk-board-selbar>.tk-list-all{padding:0 14px}
+#tasks-page .tk-board-selbar>.tk-list-all .tk-col-pick{width:0;height:16px;margin-right:-8px;overflow:hidden;opacity:0;pointer-events:none;transition:width .14s ease,margin-right .14s ease,opacity .12s ease}
+#tasks-page .tk-board-selbar>.tk-list-all:hover,#tasks-page .tk-board-selbar>.tk-list-all:focus-within,#tasks-page .tk-board-selbar>.tk-list-all.is-active{padding:0 14px 0 11px}
+#tasks-page .tk-board-selbar>.tk-list-all:hover .tk-col-pick,#tasks-page .tk-board-selbar>.tk-list-all:focus-within .tk-col-pick,#tasks-page .tk-board-selbar>.tk-list-all.is-active .tk-col-pick{width:16px;margin-right:0;opacity:1;pointer-events:auto}
+@media(hover:none){
+  #tasks-page .tk-board-selbar>.tk-list-all{padding:0 14px 0 11px}
+  #tasks-page .tk-board-selbar>.tk-list-all .tk-col-pick{width:16px;margin-right:0;opacity:1;pointer-events:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  #tasks-page .tk-board-selbar>.tk-list-all,#tasks-page .tk-board-selbar>.tk-list-all .tk-col-pick{transition:none}
+}
+/* Cân đều 2 khung Cần Chủ sở hữu trả lời (.tk-ask) & Lưu ý (.tk-system-notice) và đồng bộ 2 viên thuốc Đã trả lời / Bỏ qua lưu ý */
+#tasks-page .tk-card .tk-ask,#tasks-page .tk-card .tk-system-notice{margin:0;padding:10px;border-radius:10px;font-size:12px;line-height:1.5}
+#tasks-page .tk-card .tk-ask .tk-card-quick-btns,#tasks-page .tk-card .tk-system-notice .tk-notice-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#tasks-page .tk-card .tk-ask .tk-card-quick-btns .mini-btn,#tasks-page .tk-card .tk-system-notice .tk-notice-btns .mini-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:none!important;width:auto!important;height:32px!important;min-height:32px!important;max-height:32px!important;padding:0 12px!important;font-size:12px!important;font-weight:600!important;line-height:1.2!important;border-radius:999px!important}
+/* Nút xám trên thẻ Kanban (Bỏ qua lưu ý, Đã trả lời...) dùng màu xám, cách rê và viền mảnh */
+#tasks-page .tk-card .mini-btn:not(.tk-btn-approve):not(.tk-btn-reopen):not(.tk-btn-apply):not(.tk-btn-discard):not(.tk-btn-stop),
+#tasks-page .tk-card .tk-notice-btns .mini-btn {
+  background: var(--btn-bg) !important;
+  color: var(--btn-ink) !important;
+  border-color: var(--line-subtle) !important;
+  transition: all .18s ease !important;
+}
+#tasks-page .tk-card .mini-btn:not(.tk-btn-approve):not(.tk-btn-reopen):not(.tk-btn-apply):not(.tk-btn-discard):not(.tk-btn-stop):hover,
+#tasks-page .tk-card .tk-notice-btns .mini-btn:hover {
+  background: var(--btn-bg-hover) !important;
+  color: var(--btn-ink-strong) !important;
+  border-color: var(--line-emphasis) !important;
+}

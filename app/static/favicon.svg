@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="sc-bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b3545"/>
+      <stop offset="52%" stop-color="#07222e"/>
+      <stop offset="100%" stop-color="#04151e"/>
+    </linearGradient>
+    <radialGradient id="sc-glow" cx="32" cy="30" r="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#007ba0" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#007ba0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sc-rim" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7ef2ff"/>
+      <stop offset="45%" stop-color="#1cc6e2"/>
+      <stop offset="100%" stop-color="#007ba0"/>
+    </linearGradient>
+    <linearGradient id="sc-s" x1="20" y1="16" x2="44" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e6fdff"/>
+      <stop offset="45%" stop-color="#5be4f8"/>
+      <stop offset="100%" stop-color="#00a8c8"/>
+    </linearGradient>
+  </defs>
+  <!-- Lõi lục giác công nghệ bo góc -->
+  <path d="M28.1 6.25 Q32 4 35.9 6.25 L52.35 15.75 Q56.25 18 56.25 22.5 L56.25 41.5 Q56.25 46 52.35 48.25 L35.9 57.75 Q32 60 28.1 57.75 L11.65 48.25 Q7.75 46 7.75 41.5 L7.75 22.5 Q7.75 18 11.65 15.75 Z" fill="url(#sc-bg)"/>
+  <path d="M28.1 6.25 Q32 4 35.9 6.25 L52.35 15.75 Q56.25 18 56.25 22.5 L56.25 41.5 Q56.25 46 52.35 48.25 L35.9 57.75 Q32 60 28.1 57.75 L11.65 48.25 Q7.75 46 7.75 41.5 L7.75 22.5 Q7.75 18 11.65 15.75 Z" fill="url(#sc-glow)"/>
+  <!-- Đường viền mạch lõi bên trong -->
+  <path d="M29.4 11.4 Q32 9.9 34.6 11.4 L48.5 19.4 Q51.1 20.9 51.1 23.9 L51.1 40.1 Q51.1 43.1 48.5 44.6 L34.6 52.6 Q32 54.1 29.4 52.6 L15.5 44.6 Q12.9 43.1 12.9 40.1 L12.9 23.9 Q12.9 20.9 15.5 19.4 Z" fill="none" stroke="#41b7e6" stroke-opacity="0.24" stroke-width="1"/>
+  <!-- Viền ngoài xanh ngọc lam phát sáng -->
+  <path d="M28.1 6.25 Q32 4 35.9 6.25 L52.35 15.75 Q56.25 18 56.25 22.5 L56.25 41.5 Q56.25 46 52.35 48.25 L35.9 57.75 Q32 60 28.1 57.75 L11.65 48.25 Q7.75 46 7.75 41.5 L7.75 22.5 Q7.75 18 11.65 15.75 Z" fill="none" stroke="url(#sc-rim)" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Chữ S hình học chuẩn công nghệ -->
+  <path d="M41.8 22.2 L32 16.8 L21.6 22.5 L21.6 26.6 L42.4 37.4 L42.4 41.5 L32 47.2 L22.2 41.8" fill="none" stroke="url(#sc-s)" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Điểm nút mạch ở 2 đầu lõi -->
+  <circle cx="42" cy="22.2" r="2.2" fill="#d8fbff"/>
+  <circle cx="22" cy="41.8" r="2.2" fill="#41d8f2"/>
+</svg>

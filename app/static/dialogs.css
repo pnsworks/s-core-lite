@@ -1,0 +1,283 @@
+/* Tach hop thoai, toast, menu noi va goi y tu style.css (giu nguyen thu tu CSS) */
+
+/* Thông báo toast căn theo khung chứa đang hoạt động, xếp chồng khi nhiều thông báo, ẩn sạch khi rỗng */
+#toast, .toast {
+  display: none;
+  position: fixed;
+  top: 20px;
+  left: var(--khung-hoatdong-giua, var(--noidung-giua, 50%));
+  transform: translateX(-50%);
+  z-index: var(--z-toast, 3100);
+  width: fit-content;
+  max-width: min(640px, calc(var(--khung-hoatdong-rong, 100vw) - 32px));
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+#toast.show, .toast.show {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+#toast:empty, .toast:empty {
+  display: none !important;
+}
+.toast-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: min(640px, calc(var(--khung-hoatdong-rong, 100vw) - 32px));
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill, 999px);
+  border: 0;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  box-shadow: 0 12px 32px var(--shade-45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+  white-space: normal;
+  text-align: center;
+  box-sizing: border-box;
+  pointer-events: auto;
+  animation: toastFadeIn .2s ease-out;
+}
+.toast-item.error {
+  border-color: transparent;
+  background: var(--surface-2);
+  color: var(--state-err-ink);
+}
+@keyframes toastFadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.modal-error-banner{margin:14px 26px 0;padding:10px 14px;border-radius:10px;border:1px solid var(--notice-danger-line);background:var(--notice-danger-bg);color:var(--notice-danger-ink);font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+
+/* Hộp thoại căn giữa toàn màn hình, z-index thống nhất */
+.modal-backdrop{position:fixed;inset:0;z-index:var(--z-modal-backdrop,1000);display:flex;align-items:center;justify-content:center;padding:20px;background:var(--overlay);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-sizing:border-box}
+.modal{width:min(720px,100%);max-width:calc(100vw - 40px);max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--dialog-bg);border:1px solid var(--dialog-line);border-radius:var(--radius-xl);padding:0;box-shadow:var(--shadow);box-sizing:border-box;margin:auto}
+.modal-head{flex-shrink:0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 26px 16px;border-bottom:1px solid var(--divider);background:var(--dialog-head-bg);z-index:2}
+.modal-head h2{font-size:22px;letter-spacing:-.4px;margin:0;font-weight:750}
+.modal-head .eyebrow{margin-bottom:5px}
+.modal>form{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:22px 26px 0}
+/* mẫu cột kéo thẻ (.tk-col) — khung ngoài .modal giữ bo góc không cuộn, phần đầu & chân cố định, chỉ .modal-body ở giữa cuộn nên thanh cuộn không chạm góc bo */
+.modal>form:has(>.modal-body){display:flex;flex-direction:column;overflow:hidden;padding:0}
+.modal>form>.modal-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:20px 26px 6px;box-sizing:border-box}
+.modal>form:has(>.modal-body)>.modal-actions,.modal>form:has(>.modal-body)>.item-modal-foot,.modal>form:has(>.modal-body)>.tk-actions{position:static;flex-shrink:0;margin:0}
+.modal>form:has(>.modal-body):not(:has(>.modal-actions:not(.hidden))):not(:has(>.tk-actions button:not(.hidden))):not(:has(>.item-modal-foot>:not(.hidden)))>.modal-body{margin-bottom:var(--radius-md)}
+.modal>.team-key-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;margin-bottom:var(--radius-md)}
+#item-form:not(:has(.item-modal-foot>:not(.hidden))){padding-bottom:6px}
+.item-modal-foot{position:sticky;bottom:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 -20px;padding:14px 20px;background:var(--dialog-foot-bg);border-top:1px solid var(--divider)}
+.item-modal-foot:not(:has(>:not(.hidden))){display:none}
+.item-modal-foot #skill-versions-section{flex:1;min-width:0;margin:0}
+.item-modal-foot .item-modal-actions{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px}   /* Hủy và Lưu cách nhau 8px */
+.item-modal-foot .item-modal-actions .primary,.item-modal-foot .item-modal-actions .secondary{height:38px;min-height:38px;box-sizing:border-box}
+.form-row{display:grid;gap:8px;margin-bottom:18px}
+.form-row label{font-size:13px;font-weight:650}
+.form-row label span{color:var(--state-err-ink)}
+.form-row select{width:100%;border:1px solid var(--field-line);border-radius:var(--radius-md);background:var(--field-bg);padding:10px 12px;font-size:13.5px;outline:none}
+.form-row select:focus{border-color:var(--focus-line);box-shadow:0 0 0 3px var(--focus-ring)}
+.form-row input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=number]):not([type=date]):not([type=file]):not(.uni-labelmenu-search):not(.uni-pop-search):not(.fs-extra-filename),.form-row textarea{width:100%;border:1px solid var(--field-line);border-radius:var(--radius-md,12px);background:var(--field-bg);color:var(--field-text);padding:10px 12px;font-size:13.5px;outline:none;transition:border-color .18s ease,background-color .18s ease,box-shadow .18s ease}
+.form-row input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=number]):not([type=date]):not([type=file]):not(.uni-labelmenu-search):not(.uni-pop-search):not(.fs-extra-filename):hover:not(:disabled):not(:focus),.form-row textarea:hover:not(:disabled):not(:focus){border-color:var(--field-line-hover)}
+.form-row input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=number]):not([type=date]):not([type=file]):not(.uni-labelmenu-search):not(.uni-pop-search):not(.fs-extra-filename):focus,.form-row textarea:focus{border-color:var(--focus-line);box-shadow:0 0 0 2px var(--focus-ring)}
+.form-row textarea{resize:vertical;line-height:1.65}
+.form-row select{height:42px}
+.helper{font-size:12.5px;line-height:1.6;color:var(--helper-ink)}
+.content-editor{font-family:ui-monospace,SFMono-Regular,Menlo,monospace!important;font-size:12.5px!important;line-height:1.7!important}
+.mcp-code-editor{tab-size:2;-moz-tab-size:2;min-height:280px;white-space:pre-wrap!important;word-break:break-word!important;overflow-x:hidden!important}
+.mcp-tpl-tab{transition:all .18s ease;cursor:pointer}
+.mcp-tpl-tab.active,.mcp-tpl-tab.active:hover{background:var(--hover-bg-strong)!important;border:1px solid var(--sel)!important;color:var(--ink)!important;font-weight:700!important;box-shadow:none!important}
+.modal-actions .primary,.modal-actions .secondary{background:var(--btn-bg)!important;border:1px solid var(--btn-line)!important;color:var(--btn-ink)!important;border-radius:var(--radius-pill)!important;box-shadow:none!important;transition:all .18s ease!important;cursor:pointer}
+.modal-actions .primary:hover,.modal-actions .secondary:hover{background:var(--btn-bg-hover)!important;border-color:var(--btn-line-strong)!important;color:var(--btn-ink-strong)!important;box-shadow:none!important}
+.modal-actions .primary:active,.modal-actions .secondary:active{transform:scale(.98)!important}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;padding:14px 26px;border-top:1px solid var(--divider);background:var(--dialog-foot-bg)}
+.modal>form .modal-actions{position:sticky;bottom:0;margin:22px -26px 0;z-index:2}
+
+@media(max-width:720px){
+  .modal-backdrop{padding:10px}
+  .modal-head{padding:16px 18px 12px}.modal>form{padding:18px 18px 0}.modal>form:has(>.modal-body){padding:0}.modal>form>.modal-body{padding:18px 18px 6px}.modal-actions{padding:12px 18px}.modal>form .modal-actions{margin:20px -18px 0}.modal>form:has(>.modal-body)>.modal-actions,.modal>form:has(>.modal-body)>.tk-actions,.modal>form:has(>.modal-body)>.item-modal-foot{margin:0;padding:12px 18px}
+}
+
+/* Reference-style in-app action confirmation dialogs */
+/* ==========================================================
+ Chuẩn hóa Action Dialog tinh giản kiểu Gmail
+ ========================================================== */
+#action-dialog-backdrop {
+  background: var(--overlay-action);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.action-dialog{width:min(440px,calc(100vw - 32px));max-height:min(85vh,640px);max-height:min(85dvh,640px);padding:20px 22px 18px;background:var(--dialog-bg);border:1px solid var(--dialog-line);border-radius:var(--radius-xl);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.action-dialog-head,.action-dialog-actions{flex-shrink:0}
+.action-dialog-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden}
+.action-dialog.wide{width:min(560px,calc(100vw - 32px))}
+.action-dialog-head{display:flex;align-items:flex-start;gap:0;padding:0 0 14px}
+.action-dialog-icon{display:none !important;width:36px;height:36px;min-width:36px;border:1px solid var(--line-subtle);border-radius:var(--radius-sm);background:var(--row-bg);color:var(--ink-2);font-size:16px;font-weight:600;line-height:1}
+.action-dialog-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.action-dialog.tone-danger .action-dialog-icon,.action-dialog-icon.danger{background:var(--btn-delete-bg);border-color:var(--red-line,var(--btn-line));color:var(--btn-delete-ink)}
+.action-dialog.tone-primary .action-dialog-icon{background:var(--emphasis-bg);border-color:var(--emphasis-line,var(--line-subtle));color:var(--emphasis-solid)}
+.action-dialog-heading{min-width:0;flex:1}
+.action-dialog-heading h2{margin:0;color:var(--heading-ink);font-size:17.5px;font-weight:650;letter-spacing:-.015em;line-height:1.35;overflow-wrap:anywhere}
+.action-dialog-heading p{margin:6px 0 0;color:var(--ink-2);font-size:13.5px;line-height:1.5;text-wrap:pretty;overflow-wrap:anywhere}
+#action-dialog-close{display:none}
+.action-dialog.has-close #action-dialog-close{display:grid;position:relative;place-items:center;padding:0;line-height:0;box-sizing:border-box}
+.action-dialog-divider{display:none}
+.action-dialog-body{display:grid;gap:12px}
+#action-dialog-items-label{display:none!important}
+.action-dialog-label{font-size:12.5px;color:var(--helper-ink);margin-bottom:6px}
+.action-dialog-items{display:grid;grid-template-columns:1fr;gap:6px;max-height:160px;overflow:auto;padding:1px 0}
+.action-dialog-item{display:flex;align-items:center;gap:8px;min-width:0;padding:8px 12px;border:1px solid var(--line-subtle);border-radius:var(--radius-sm,10px);background:var(--row-bg);color:var(--ink);font-size:13px;font-weight:500;overflow-wrap:anywhere}
+.action-dialog-item:before{content:"";display:inline-block;width:14px;height:14px;background:currentColor;-webkit-mask:var(--ico-file-text) center/100% 100% no-repeat;mask:var(--ico-file-text) center/100% 100% no-repeat;flex:none;opacity:.85}
+.action-dialog-items.divider-list{gap:0;border-top:1px solid var(--divider);border-bottom:1px solid var(--divider)}
+.action-dialog-items.divider-list .action-dialog-item{border:none;border-bottom:1px solid var(--divider);background:transparent;border-radius:0;padding:8px 4px}
+.action-dialog-items.divider-list .action-dialog-item:last-child{border-bottom:none}
+.action-dialog-notice{display:none;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--notice-line);border-radius:var(--radius-sm,10px);background:var(--notice-bg);color:var(--notice-ink)}
+.action-dialog-notice:not(.hidden){display:flex}
+.action-dialog-notice.tranquil{background:transparent!important;border:none!important;padding:2px 0 0!important;color:var(--helper-ink)!important;gap:0!important}
+.action-dialog-notice.tranquil .action-dialog-notice-icon{display:none!important}
+.action-dialog-notice.tranquil p{font-size:12.5px!important;color:var(--helper-ink)!important;margin:0!important}
+.action-dialog-notice-icon{width:20px;height:20px;display:grid;place-items:center;flex:none;border-radius:50%;background:var(--emphasis-solid);color:var(--accent-ink);font-size:12px;font-weight:800}
+.action-dialog-notice p{margin:0;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.action-dialog-notice.danger{border-color:var(--notice-line);background:var(--notice-bg);color:var(--notice-ink)}
+.action-dialog-notice.danger .action-dialog-notice-icon{background:var(--notice-danger-bg);color:var(--notice-danger-ink)}
+.action-dialog-notice.success{border-color:var(--notice-ok-line);background:var(--notice-ok-bg);color:var(--notice-ok-ink)}
+.action-dialog-notice.success .action-dialog-notice-icon{background:var(--state-ok-dot);color:var(--ink-on-green)}
+#action-dialog-confirm-icon{display:none!important}
+.action-dialog-body .form-row{margin:0;gap:8px}
+.action-dialog-body .form-row label{font-size:13px;color:var(--ink-2)}
+.action-dialog-body .form-row input{padding:10px 12px;border:1px solid var(--field-line);border-radius:var(--radius-md,12px);background:var(--field-bg);color:var(--field-text);font-size:14px;letter-spacing:.2px;transition:border-color .18s ease,background-color .18s ease,box-shadow .18s ease}
+.action-dialog-body .form-row input:hover:not(:disabled):not(:focus){border-color:var(--field-line-hover)}
+.action-dialog-body .form-row input:focus{outline:none;border-color:var(--focus-line);box-shadow:0 0 0 2px var(--focus-ring)}   /* ô gõ xác nhận về ô bo có viền */
+.action-dialog-actions{display:flex;justify-content:flex-end;align-items:center;gap:9px;margin-top:18px}
+.action-dialog-actions button{min-height:38px;padding:0 18px;border-radius:var(--radius-pill);font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.action-dialog-actions .secondary{background:var(--btn-bg);border-color:var(--btn-line);color:var(--btn-ink)}
+.action-dialog-actions .secondary:hover{background:var(--btn-bg-hover);border-color:var(--btn-line-strong);color:var(--btn-ink-strong)}
+.action-dialog-actions .primary{background:var(--btn-bg);color:var(--btn-ink);border:1px solid var(--btn-line);box-shadow:none}
+.action-dialog-actions .primary:hover{background:var(--btn-bg-hover);border-color:var(--btn-line-strong);color:var(--btn-ink-strong);filter:none}
+.action-dialog-actions .danger-btn{background:var(--btn-confirm-bg);color:var(--btn-confirm-ink);border:1px solid var(--btn-confirm-line);box-shadow:none;transition:all .18s ease}
+.action-dialog-actions .danger-btn:hover:not(:disabled){background:var(--btn-confirm-bg-hover);border-color:var(--btn-confirm-line-strong);color:var(--btn-confirm-ink-strong);filter:none}
+.modal .modal-actions .danger-btn{background:var(--btn-bg);color:var(--btn-ink);border:1px solid var(--btn-line);box-shadow:none;transition:all .18s ease}
+.modal .modal-actions .danger-btn:hover:not(:disabled){background:var(--btn-bg-hover);border-color:var(--btn-line-strong);color:var(--btn-delete-ink);filter:none}
+.action-dialog-actions .danger-btn:active:not(:disabled),.modal .modal-actions .danger-btn:active:not(:disabled){transform:scale(.98)}
+.action-dialog-actions button:disabled{opacity:.5;cursor:not-allowed}
+.action-dialog-submit span:first-child{font-size:15px;line-height:1}
+@media(max-width:640px){.action-dialog{padding:16px 16px 14px;border-radius:16px;max-height:88vh}.action-dialog-head{gap:10px;padding:0 0 12px}.action-dialog-icon{width:32px;height:32px;min-width:32px;font-size:14px}.action-dialog-heading h2{font-size:16px}.action-dialog-heading p{font-size:12.5px}.action-dialog-label{font-size:12px}.action-dialog-items{grid-template-columns:1fr;max-height:140px}.action-dialog-item{padding:7px 10px;font-size:12px}.action-dialog-notice{padding:8px 10px;gap:8px}.action-dialog-notice p{font-size:12px}.action-dialog-actions{gap:8px;margin-top:14px}.action-dialog-actions button{min-height:36px;padding:0 14px;border-radius:var(--radius-pill);font-size:12px;flex:0 1 auto}}
+
+/* Keep original confirmation text readable in the shared dialog. */
+.action-dialog-notice p{white-space:pre-wrap;overflow-wrap:anywhere}
+.action-dialog-heading h2{overflow-wrap:anywhere}
+/* danh sách trong hộp xác nhận có cuộn thì thanh cuộn nằm sát mép ngoài, ô tên rộng bằng ô giải thích */
+/* có hộp nổi (cửa sổ đọc, hộp xác nhận...) đang mở thì khóa cuộn trang phía sau, chỉ còn một thanh cuộn của nội dung */
+html:has(.modal-backdrop:not(.hidden)),html:has(.modal-backdrop:not(.hidden)) body{overflow:hidden}
+.edit-scroll-wrap{position:sticky;bottom:var(--edit-foot-h,0px);height:0;z-index:3}   /* nút cuộn xuống nằm ngay trên chân hộp (Lịch sử chỉnh sửa), cao theo chiều cao thật của chân hộp */
+.edit-scroll-wrap .reader-scroll-btn{bottom:12px}
+/* Hộp thoại kiểu Gmail: bỏ đường kẻ đầu và chân hộp thoại chung */
+.modal-head,.uni-modal-head{border-bottom-color:transparent}
+.modal-actions{border-top-color:transparent}
+/* Gợi ý nổi kiểu Gmail (đo 11/11/2026): nền rgba(60,64,67,.9), chữ trắng 12px đậm 500, giãn chữ .8px, cao dòng 16px, đệm 4px 8px, bo 4px */
+.gm-tip{position:fixed;z-index:10000;background:var(--surface-2);color:var(--text);border:1px solid var(--line-subtle);font-size:11.5px;font-weight:500;line-height:16px;letter-spacing:.1px;padding:4px 9px;border-radius:7px;box-shadow:0 8px 24px var(--shade-45);white-space:nowrap;pointer-events:none}   /* chú thích gọn nền xám --surface-2, bo 7px, chữ 11.5px --text dễ đọc */
+/* quy chuẩn hộp thoại — đệm 20px, khoảng cách khối 14px, nút 38px (màn hẹp giữ đệm riêng; hộp xem Skill toàn màn hình giữ nguyên) */
+@media(min-width:721px){
+  .modal:not(.skill-view-dialog) .modal-head{padding:20px 20px 14px}
+  .modal:not(.skill-view-dialog)>form{padding:20px 20px 0}
+  .modal:not(.skill-view-dialog)>form:has(>.modal-body){padding:0}
+  .modal:not(.skill-view-dialog)>form>.modal-body{padding:20px 20px 6px}
+  .modal:not(.skill-view-dialog)>form .modal-actions{margin:14px -20px 0;padding:14px 20px}
+  .modal:not(.skill-view-dialog)>form:has(>.modal-body)>.modal-actions,.modal:not(.skill-view-dialog)>form:has(>.modal-body)>.tk-actions,.modal:not(.skill-view-dialog)>form:has(>.modal-body)>.item-modal-foot{margin:0;padding:14px 20px}
+  .modal:not(.skill-view-dialog) .modal-error-banner,.modal-error-banner{margin:14px 20px 0}
+  .modal:not(.skill-view-dialog) .form-row{margin-bottom:14px}
+}
+.modal:not(.skill-view-dialog) .modal-actions .primary,.modal:not(.skill-view-dialog) .modal-actions .secondary{min-height:38px;box-sizing:border-box}
+@media(min-width:641px){.action-dialog{padding:20px 20px 20px}}
+.gm-tip.gm-tip-wrap{white-space:normal;max-width:340px;letter-spacing:.1px;line-height:16px}   /* gợi ý nhiều chữ tự xuống dòng */
+@media(min-width:721px){
+  .uni-modal .uni-modal-head{padding:20px 20px 14px}
+  .uni-modal .uni-modal-body{padding:10px}
+  .modal .imp-body{padding:10px}
+}
+.uni-modal .lm-new-row input,.uni-modal .lm-new-row button{height:38px;min-height:38px;box-sizing:border-box}
+.modal .modal-actions .danger-btn,.tk-modal .tk-actions button.secondary,.tk-modal .tk-actions button.primary{height:38px;min-height:38px;box-sizing:border-box}
+/* quy chuẩn menu nổi và ô form (Chủ sở hữu giao tự chốt 12/11/2026, ghi ở DESIGN.md mục "Quy chuẩn menu nổi và ô form").
+ Menu nổi: khung đệm 6px, bo 12px, các dòng cách 2px; dòng cao 34px, đệm ngang 10px, chữ 13px/500, bo 8px; ô tìm trong menu cao 34px.
+ Lặp tên lớp để thắng các quy tắc cũ rải ở shared-data.css và tasks.css mà không cần !important. */
+.uni-select-pop.uni-select-pop.uni-select-pop,.uni-labelmenu-pop.uni-labelmenu-pop.uni-labelmenu-pop,.uni-pop-body.uni-pop-body.uni-pop-body,.uni-menu-pop.uni-menu-pop.uni-menu-pop{padding:6px;border-radius:12px;gap:2px}
+.uni-labelmenu-pop.uni-labelmenu-pop.uni-labelmenu-pop:not(.uni-select-pop){gap:6px}   /* ô tìm, danh sách, hàng thêm mới là ba khối: cách nhau 6px bằng đệm khung */
+.uni-labelmenu-list.uni-labelmenu-list.uni-labelmenu-list{gap:2px}
+.uni-select-item.uni-select-item.uni-select-item,.uni-pop-row.uni-pop-row.uni-pop-row,.uni-menu-pop.uni-menu-pop .mini-btn.mini-btn,.tk-form-tag-item.tk-form-tag-item.tk-form-tag-item{min-height:34px;box-sizing:border-box;padding:0 10px;font-size:13px;font-weight:500;border-radius:8px;gap:8px;align-items:center}
+.uni-menu-pop.uni-menu-pop .mini-btn.mini-btn{height:34px;justify-content:flex-start}
+.uni-labelmenu-search.uni-labelmenu-search.uni-labelmenu-search,.uni-pop-search.uni-pop-search.uni-pop-search{height:34px;min-height:34px;box-sizing:border-box;font-size:13px;border-radius:var(--radius-pill,999px);padding:0 14px}   /* ô tìm trong menu nổi về viên thuốc */
+.uni-pop-new.uni-pop-new input{height:34px;min-height:34px;box-sizing:border-box;font-size:13px;border-radius:var(--radius-sm,10px);padding:0 12px}   /* ô tạo nhãn mới bo 10px */
+/* Ô form trong hộp thoại: ô một dòng đứng riêng hàng cao 42px, chữ 13.5px, bo 12px; ô đứng cùng hàng với nút thì cao bằng nút (38px); tiêu đề hộp thoại form 22px/750 */
+.modal .form-row summary.uni-labelbtn{height:42px;min-height:42px;box-sizing:border-box;font-size:13.5px;border-radius:12px;color:var(--chip-ink-strong);background:var(--chip-bg)}   /* cùng nền với các ô chọn khác trong form (lộ rõ ở chế độ sáng) */
+.modal.action-dialog input[type="text"],.action-dialog input:not([type]){height:42px;box-sizing:border-box;font-size:13.5px}
+.uni-modal .lm-new-row input{font-size:13.5px}
+.uni-modal .uni-modal-head h2{font-size:22px;font-weight:750}
+/* hộp nhập khóa API (Đội AI) và hộp Lịch sử tìm kiếm theo cùng quy chuẩn hộp thoại; ô tìm trong hộp thoại cao 38px như ô tìm trên thanh đầu trang */
+@media(min-width:721px){
+  .modal .team-key-body{padding:14px 20px 20px}
+  .modal.ss-all .modal-head{padding:20px 20px 14px}
+  .modal.ss-all .ss-all-tools{padding:0 20px 14px}
+  .modal:not(.skill-view-dialog)>.modal-actions{padding-left:20px;padding-right:20px}   /* phần chân nằm thẳng trong hộp (không trong form) */
+  .modal.ss-all .ss-all-list{padding:10px}   /* dòng lịch sử tự đệm ngang 8px nên chữ vẫn thẳng mép 20px */
+}
+.modal.ss-all .modal-head h2{font-size:22px;font-weight:750}
+.modal .team-key-actions button.primary,.modal .team-key-actions button.secondary{height:38px;min-height:38px;box-sizing:border-box}
+.modal.ss-all .searchbox,.modal.ss-all .searchbox input{height:38px;box-sizing:border-box}
+.modal.ss-all .searchbox input{font-size:13px}
+
+/* MCP tool & folder-settings modal rules */
+.mcp-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.mcp-tool-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:10px 0}
+.mcp-tool-row{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:11px 12px;border:1px solid var(--line-subtle);border-radius:var(--radius-md);background:var(--row-bg);color:var(--ink);text-align:left}
+.mcp-tool-row:hover{border-color:var(--emphasis-line);background:var(--emphasis-bg)}
+.mcp-tool-row small{color:var(--helper-ink);font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.mcp-selected-panel{display:grid;gap:8px;padding:13px;margin:12px 0;border:1px solid var(--selected-line);border-radius:var(--radius-md);background:var(--selected-bg)}
+#mcp-result{max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.skill-editor-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+/* hộp Cài đặt thư mục nguồn mỗi mục một hàng, các cột thẳng nhau, bo số tệp vào viên thuốc đồng bộ */
+#folder-settings-modal .modal{width:min(1100px,100%);max-width:calc(100vw - 40px)}
+#fs-sync-btn{margin-right:auto}
+.fs-list{display:grid;grid-template-columns:152px minmax(0,1fr) auto auto;align-items:center;gap:8px;margin-top:2px}
+.fs-row{display:contents}
+.fs-row label{margin:0;font-size:13px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.fs-row input,.fs-extra-card>input.fs-extra-source{height:38px;min-height:38px;padding:0 12px;font-size:13.5px;min-width:0;cursor:default;text-overflow:ellipsis;box-sizing:border-box}
+.fs-row .mini-btn,.fs-extra-card .mini-btn{height:38px;min-height:38px;padding:0 12px;white-space:nowrap;box-sizing:border-box}
+.fs-row .helper,.fs-extra-count{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:38px;min-height:38px;min-width:68px;padding:0 12px;margin:0;border:1px solid var(--line-subtle);border-radius:var(--radius-pill);background:var(--row-bg);color:var(--ink-2);font-size:12.5px;font-weight:600;white-space:nowrap;box-sizing:border-box;text-align:center}
+.fs-row .helper .ico,.fs-extra-count .ico{width:14px;height:14px;flex:none}
+@media(max-width:640px){.fs-list{grid-template-columns:minmax(0,1fr) auto auto}.fs-row label{grid-column:1/-1}.fs-row .helper{justify-content:center}}
+/* khối Nạp thêm từ nguồn khác — mỗi nguồn 1 dòng ngang, dóng thẳng cột với 6 mục trên */
+.fs-extra-block{margin-top:14px;padding-top:16px;border-top:1px solid var(--line-subtle)}
+.fs-extra-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:2px}
+.fs-extra-title{font-size:13.5px;font-weight:650;color:var(--heading-ink)}
+.fs-extra-head .helper{margin:2px 0 0}
+.fs-extra-list{display:grid;gap:8px}
+.fs-extra-list:empty{display:none}
+.fs-extra-card{display:grid;grid-template-columns:152px minmax(0,1fr) 185px auto auto 38px;align-items:center;gap:8px}
+.fs-extra-card .uni-select-menu{width:100%}
+.modal .form-row .fs-extra-card summary.uni-labelbtn{width:100%;height:38px;min-height:38px;justify-content:space-between;box-sizing:border-box;font-size:13.5px;padding:0 10px 0 12px;gap:6px;border-radius:var(--radius-md);overflow:hidden;text-overflow:ellipsis}
+.fs-extra-count:empty{visibility:hidden}
+.fs-extra-del{width:38px;height:38px;min-width:38px;padding:0;border-radius:50%;flex:none}
+.fs-extra-names{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-height:38px;padding:4px 8px;border:1px solid var(--card-line);border-radius:var(--radius-md);background:var(--card-sunken-bg);box-sizing:border-box;min-width:0}
+.fs-extra-names:focus-within{border-color:var(--focus-line);box-shadow:0 0 0 3px var(--focus-ring)}
+.fs-extra-chip{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 4px 0 9px;border:1px solid var(--chip-line);border-radius:999px;background:var(--chip-bg);font-size:12.5px;font-weight:500;color:var(--chip-ink-strong);white-space:nowrap}
+.fs-extra-chip-x{display:grid;place-items:center;width:18px;height:18px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--helper-ink);cursor:pointer}
+.fs-extra-chip-x:hover{background:var(--hover-bg-strong,var(--line-subtle));color:var(--ink)}
+.fs-extra-chip-x .ico{width:12px;height:12px}
+.fs-extra-names .fs-extra-filename{flex:1 1 56px;min-width:56px;width:0;height:26px;border:0;background:transparent;box-shadow:none;padding:0 2px;font-size:13px;color:var(--ink);outline:none}
+.fs-extra-add{margin:0;height:38px;min-height:38px;padding:0 16px;white-space:nowrap;flex:none}
+@media(max-width:860px){.fs-extra-card{grid-template-columns:152px minmax(0,1fr) auto auto 38px}.fs-extra-names{grid-column:2/-1;order:2}}
+@media(max-width:640px){.fs-extra-card{grid-template-columns:minmax(0,1fr) auto auto 38px}.fs-extra-card .uni-select-menu,.fs-extra-card>select{grid-column:1/-1}.fs-extra-names{grid-column:1/-1;order:2}}
+/* hộp cài đặt Truy cập từ điện thoại */

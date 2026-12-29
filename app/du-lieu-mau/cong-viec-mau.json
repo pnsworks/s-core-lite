@@ -1,0 +1,412 @@
+{
+  "version": 1,
+  "files": {
+    "lite_demo_v1_0": "projects/md/cua-hang-thoi-trang.md",
+    "lite_demo_v1_1": "projects/cua-hang-thoi-trang/README.md",
+    "lite_demo_v1_2": "projects/cua-hang-thoi-trang/AGENTS.md",
+    "lite_demo_v1_3": "rules/quy-tac-lam-viec.md",
+    "lite_demo_v1_4": "knowledge/thong-tin-san-pham.md",
+    "lite_demo_v1_5": "knowledge/chan-dung-khach-hang.md",
+    "lite_demo_v1_6": "guides/huong-dan-dang-bai.md",
+    "lite_demo_v1_7": "skills/viet-noi-dung.md",
+    "lite_demo_v1_8": "tasks/nhat-ky-cua-hang.md"
+  },
+  "cards": [
+    {
+      "title": "[Dữ liệu mẫu] Giao việc đầu tiên",
+      "status": "cho_lam",
+      "goal": "Viết một câu giới thiệu áo Mây",
+      "description": "Thử tự làm hoặc giao AI soạn nháp, không đăng bài.",
+      "assignee": "",
+      "steps": [
+        {
+          "t": "Đọc bảng giá",
+          "done": false
+        },
+        {
+          "t": "Viết câu mở đầu",
+          "done": false
+        },
+        {
+          "t": "Kiểm lại chất liệu",
+          "done": false
+        }
+      ],
+      "handoff": "",
+      "question": "",
+      "events": [
+        [
+          "Chủ cửa hàng",
+          "Tạo việc",
+          "Viết một câu giới thiệu áo Mây"
+        ]
+      ],
+      "links": [
+        {
+          "label": "Cửa hàng thời trang",
+          "target": "/api/ai-read?id=lite_demo_v1_0"
+        },
+        {
+          "label": "Thông tin sản phẩm",
+          "target": "/api/ai-read?id=lite_demo_v1_4"
+        }
+      ]
+    },
+    {
+      "title": "[Dữ liệu mẫu] Lên lịch nội dung",
+      "status": "cho_lam",
+      "goal": "Chọn hai chủ đề cho tuần tới",
+      "description": "Dành một bài cho cách phối đồ và một bài cho tư vấn size.",
+      "assignee": "",
+      "steps": [
+        {
+          "t": "Đọc chân dung khách",
+          "done": false
+        },
+        {
+          "t": "Chọn ngày và chủ đề",
+          "done": false
+        }
+      ],
+      "handoff": "",
+      "question": "",
+      "events": [
+        [
+          "Chủ cửa hàng",
+          "Tạo việc",
+          "Chọn hai chủ đề cho tuần tới"
+        ]
+      ],
+      "links": [
+        {
+          "label": "Chân dung khách hàng",
+          "target": "/api/ai-read?id=lite_demo_v1_5"
+        }
+      ]
+    },
+    {
+      "title": "[Dữ liệu mẫu] Viết quảng cáo áo sơ mi",
+      "status": "dang_lam",
+      "goal": "Hoàn thiện bản nháp dưới 60 từ",
+      "description": "An đang viết cho khách văn phòng. Chỉ dùng dữ kiện có trong tài liệu.",
+      "assignee": "An",
+      "steps": [
+        {
+          "t": "Đọc hai tài liệu",
+          "done": true
+        },
+        {
+          "t": "Viết lời mời",
+          "done": false
+        },
+        {
+          "t": "Soát giá",
+          "done": false
+        }
+      ],
+      "handoff": "",
+      "question": "",
+      "events": [
+        [
+          "Chủ cửa hàng",
+          "Tạo việc",
+          "Hoàn thiện bản nháp dưới 60 từ"
+        ],
+        [
+          "An",
+          "Nhận việc",
+          "An đang viết cho khách văn phòng. Chỉ dùng dữ kiện có trong tài liệu."
+        ],
+        [
+          "An",
+          "Tiến độ",
+          "Đọc hai tài liệu"
+        ]
+      ],
+      "links": [
+        {
+          "label": "Thông tin sản phẩm",
+          "target": "/api/ai-read?id=lite_demo_v1_4"
+        },
+        {
+          "label": "Chân dung khách hàng",
+          "target": "/api/ai-read?id=lite_demo_v1_5"
+        },
+        {
+          "label": "Hướng dẫn đăng bài",
+          "target": "/api/ai-read?id=lite_demo_v1_6"
+        }
+      ]
+    },
+    {
+      "title": "[Dữ liệu mẫu] Chuyển việc từ An sang Bình",
+      "status": "lam_do",
+      "goal": "Bổ sung bảng size đáng tin cậy",
+      "description": "An đã tổng hợp size. Bình tiếp nhận để rà số đo.",
+      "assignee": "Bình",
+      "steps": [
+        {
+          "t": "Liệt kê size",
+          "done": true
+        },
+        {
+          "t": "Xin số đo",
+          "done": false
+        },
+        {
+          "t": "Đối chiếu",
+          "done": false
+        }
+      ],
+      "handoff": "An đã ghi S, M, L. Bình cần hỏi chủ cửa hàng số đo trước khi viết tiếp.",
+      "question": "",
+      "events": [
+        [
+          "Chủ cửa hàng",
+          "Tạo việc",
+          "Bổ sung bảng size đáng tin cậy"
+        ],
+        [
+          "An",
+          "Nhận việc",
+          "An đã tổng hợp size. Bình tiếp nhận để rà số đo."
+        ],
+        [
+          "An",
+          "Tiến độ",
+          "Liệt kê size"
+        ],
+        [
+          "An",
+          "Bàn giao",
+          "An đã ghi S, M, L. Bình cần hỏi chủ cửa hàng số đo trước khi viết tiếp."
+        ],
+        [
+          "Bình",
+          "Tiếp nhận",
+          "Chờ số đo"
+        ]
+      ],
+      "links": [
+        {
+          "label": "Vai trò trong bài tập",
+          "target": "/api/ai-read?id=lite_demo_v1_2"
+        },
+        {
+          "label": "Thông tin sản phẩm",
+          "target": "/api/ai-read?id=lite_demo_v1_4"
+        },
+        {
+          "label": "Nhật ký bàn giao",
+          "target": "/api/ai-read?id=lite_demo_v1_8"
+        }
+      ]
+    },
+    {
+      "title": "[Dữ liệu mẫu] Chọn màu ảnh bìa",
+      "status": "cho_duyet",
+      "goal": "Chốt một màu cho ảnh chính",
+      "description": "So sánh màu áo với nền sáng.",
+      "assignee": "An",
+      "steps": [
+        {
+          "t": "Chọn hai phương án",
+          "done": true
+        },
+        {
+          "t": "Nhận ý kiến",
+          "done": false
+        }
+      ],
+      "handoff": "An đề xuất xanh nhạt để nổi trên nền trắng.",
+      "question": "Bạn chọn xanh nhạt hay trắng ngà?",
+      "events": [
+        [
+          "Chủ cửa hàng",
+          "Tạo việc",
+          "Chốt một màu cho ảnh chính"
+        ],
+        [
+          "An",
+          "Nhận việc",
+          "So sánh màu áo với nền sáng."
+        ],
+        [
+          "An",
+          "Tiến độ",
+          "Chọn hai phương án"
+        ],
+        [
+          "An",
+          "Bàn giao",
+          "An đề xuất xanh nhạt để nổi trên nền trắng."
+        ]
+      ],
+      "links": [
+        {
+          "label": "Thông tin sản phẩm",
+          "target": "/api/ai-read?id=lite_demo_v1_4"
+        }
+      ]
+    },
+    {
+      "title": "[Dữ liệu mẫu] Nghiệm thu bài đăng",
+      "status": "cho_duyet",
+      "goal": "Kiểm tra bản nháp trước khi duyệt",
+      "description": "Đối chiếu giá và lời mời. Có thể yêu cầu sửa hoặc chốt bài tập.",
+      "assignee": "An",
+      "steps": [
+        {
+          "t": "Viết nháp",
+          "done": true
+        },
+        {
+          "t": "Soát thông tin",
+          "done": true
+        }
+      ],
+      "handoff": "Đi làm sáng thứ Hai cùng sơ mi Mây cotton xanh nhạt, giá 329.000 đồng. Nhắn cửa hàng để chọn size nhé!",
+      "question": "",
+      "events": [
+        [
+          "Chủ cửa hàng",
+          "Tạo việc",
+          "Kiểm tra bản nháp trước khi duyệt"
+        ],
+        [
+          "An",
+          "Nhận việc",
+          "Đối chiếu giá và lời mời. Có thể yêu cầu sửa hoặc chốt bài tập."
+        ],
+        [
+          "An",
+          "Tiến độ",
+          "Soát thông tin"
+        ],
+        [
+          "An",
+          "Bàn giao",
+          "Đi làm sáng thứ Hai cùng sơ mi Mây cotton xanh nhạt, giá 329.000 đồng. Nhắn cửa hàng để chọn size nhé!"
+        ]
+      ],
+      "links": [
+        {
+          "label": "Thông tin sản phẩm",
+          "target": "/api/ai-read?id=lite_demo_v1_4"
+        },
+        {
+          "label": "Viết lời mời tự nhiên",
+          "target": "/api/ai-read?id=lite_demo_v1_7"
+        }
+      ]
+    },
+    {
+      "title": "[Dữ liệu mẫu] Soát giá bán",
+      "status": "xong",
+      "goal": "Xác nhận giá niêm yết",
+      "description": "Kiểm tra giá trong bài giới thiệu.",
+      "assignee": "Bình",
+      "steps": [
+        {
+          "t": "Đọc nguồn",
+          "done": true
+        },
+        {
+          "t": "So giá",
+          "done": true
+        }
+      ],
+      "handoff": "Bình xác nhận giá 329.000 đồng, không ghi giảm giá.",
+      "question": "",
+      "events": [
+        [
+          "Chủ cửa hàng",
+          "Tạo việc",
+          "Xác nhận giá niêm yết"
+        ],
+        [
+          "Bình",
+          "Nhận việc",
+          "Kiểm tra giá trong bài giới thiệu."
+        ],
+        [
+          "Bình",
+          "Tiến độ",
+          "So giá"
+        ],
+        [
+          "Bình",
+          "Bàn giao",
+          "Bình xác nhận giá 329.000 đồng, không ghi giảm giá."
+        ],
+        [
+          "Chủ cửa hàng",
+          "Nghiệm thu",
+          "Đồng ý"
+        ]
+      ],
+      "links": [
+        {
+          "label": "Thông tin sản phẩm",
+          "target": "/api/ai-read?id=lite_demo_v1_4"
+        }
+      ]
+    },
+    {
+      "title": "[Dữ liệu mẫu] Duyệt quy trình đăng",
+      "status": "xong",
+      "goal": "Ghi rõ người duyệt",
+      "description": "Đối chiếu hướng dẫn với quy tắc cửa hàng.",
+      "assignee": "Bình",
+      "steps": [
+        {
+          "t": "Đọc quy tắc",
+          "done": true
+        },
+        {
+          "t": "Chốt quy trình",
+          "done": true
+        }
+      ],
+      "handoff": "Chủ cửa hàng duyệt bản nháp. Chưa đăng bài.",
+      "question": "",
+      "events": [
+        [
+          "Chủ cửa hàng",
+          "Tạo việc",
+          "Ghi rõ người duyệt"
+        ],
+        [
+          "Bình",
+          "Nhận việc",
+          "Đối chiếu hướng dẫn với quy tắc cửa hàng."
+        ],
+        [
+          "Bình",
+          "Tiến độ",
+          "Chốt quy trình"
+        ],
+        [
+          "Bình",
+          "Bàn giao",
+          "Chủ cửa hàng duyệt bản nháp. Chưa đăng bài."
+        ],
+        [
+          "Chủ cửa hàng",
+          "Nghiệm thu",
+          "Đồng ý"
+        ]
+      ],
+      "links": [
+        {
+          "label": "Quy tắc làm việc của cửa hàng",
+          "target": "/api/ai-read?id=lite_demo_v1_3"
+        },
+        {
+          "label": "Hướng dẫn đăng bài",
+          "target": "/api/ai-read?id=lite_demo_v1_6"
+        }
+      ]
+    }
+  ]
+}

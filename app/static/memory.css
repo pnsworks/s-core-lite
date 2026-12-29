@@ -1,0 +1,112 @@
+/* Giao diện Bộ nhớ AI — 100% theo DESIGN.md, biến CSS var(--...), lưới 8pt, cấu trúc 3 tầng */
+#memory-page .heading-actions .primary{height:38px;min-height:38px;box-sizing:border-box}
+
+/* Tầng 2 (--surface trên --panel) cho 2 thẻ trạng thái trên cùng */
+.mem-top-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:16px}
+.mem-status-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px}
+.mem-status-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mem-status-title{font-size:14px;font-weight:600;color:var(--text)}
+.mem-status-meta{font-size:12.5px;color:var(--muted);line-height:1.45}
+
+/* Nhãn trạng thái (pill) dùng token chuẩn --chip-* */
+.mem-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:var(--radius-pill);font-size:12px;font-weight:500;border:1px solid var(--chip-line);background:var(--chip-bg);color:var(--chip-ink)}
+.mem-pill.is-ok{background:var(--chip-ok-bg);border-color:var(--chip-ok-line);color:var(--chip-ok-ink)}
+.mem-pill.is-warn{background:var(--chip-warn-bg);border-color:var(--chip-warn-line);color:var(--chip-warn-ink)}
+.mem-pill.is-err{background:var(--chip-danger-bg);border-color:var(--chip-danger-line);color:var(--chip-danger-ink)}
+.mem-pill.is-accent{background:var(--chip-info-bg);border-color:var(--chip-info-line);color:var(--chip-info-ink)}
+
+/* Số đếm tiêu đề nhóm chuẩn (cao 20px, không viền, nền --row-bg-alt) */
+.mem-count{display:inline-flex;align-items:center;justify-content:center;height:20px;min-width:20px;padding:0 6px;border-radius:var(--radius-pill);background:var(--row-bg-alt);color:var(--helper-ink);font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* Khung ngoài (giống chuẩn Sao lưu & cột Kanban ): khung Chờ duyệt đặt padding ngang 0, dời padding 16px vào vùng cuộn .mem-pending-scroll để thanh cuộn nằm lề ngoài thẻ */
+.mem-section{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:16px;overflow:hidden}
+.mem-section.mem-section-pending{border-color:var(--emphasis-line)}
+.mem-section-pending .mem-count{background:var(--chip-info-bg);color:var(--chip-info-ink)}
+.mem-section.mem-section-pending,.mem-section.mem-section-entries{padding:16px 0}
+.mem-section.mem-section-entries{overflow:visible}
+.mem-section.mem-section-pending .mem-section-head,.mem-section.mem-section-entries .mem-section-head,.mem-section.mem-section-entries .mem-toolbar,#mem-access{padding:0 16px}
+.mem-section.mem-section-entries .mem-section-head{justify-content:flex-start}
+.mem-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.mem-section-head h2{margin:0;font-size:15px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px}
+.mem-section-head .tk-view-switch{margin:0}
+
+.mem-toolbar{margin-bottom:12px}
+.mem-board-selbar{margin:0 16px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mem-board-selbar.hidden{display:none}
+.mem-card-pick{display:flex;align-items:center;gap:8px;min-width:0}
+.mem-card-pick .tk-col-pick{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0;margin:0;border:0;border-radius:50%;background:transparent;cursor:pointer;color:inherit}
+.mem-card:has(.uni-menu[open]){z-index:40;position:relative}
+.mem-card-btns .uni-menu{position:relative}
+.mem-card-btns .uni-more{width:32px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--radius-pill,999px)}
+.mem-card-btns .uni-menu-pop .mini-btn{white-space:nowrap}
+.mem-card.tk-row-sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+.mem-entries-list-mode{max-height:none;overflow:visible}
+.mem-entries-list-mode .tk-trash-main strong{white-space:normal;overflow:visible;font-weight:500;line-height:1.5}
+#mem-entries-pager,#memory-page [data-pager-mirror="mem-entries-pager"]{padding:0 16px}
+#mem-purge-rejected-btn{flex:none;min-height:32px;height:auto;padding:0 14px;border-radius:var(--radius-pill);font-size:var(--toolbar-font-size,13px);font-weight:var(--toolbar-font-weight,500)}
+
+/* Danh sách cuộn riêng cho Chờ Chủ sở hữu duyệt — giống hệt .tk-col-cards: padding ngang 16px nằm trên vùng cuộn nên cả thanh Apple gốc (trackpad) lẫn pill nổi (chuột, AUTO_SEL) đều nằm gọn ở lề ngoài thẻ */
+.mem-list{display:flex;flex-direction:column;gap:12px}
+.mem-pending-scroll{max-height:560px;overflow-y:auto;overflow-x:hidden;padding:0 16px;scrollbar-gutter:auto}
+.mem-entries-scroll{padding:0 16px}
+
+/* Thẻ ký ức: nền --surface (sáng hơn --bg 1 bậc); ô chọn & nút bên trong nền --surface-2 (sáng hơn thẻ 1 bậc — đúng chuẩn không lũng đen) */
+.mem-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px}
+.mem-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mem-card-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mem-card-meta{font-size:12px;color:var(--muted)}
+.mem-card-body{font-size:14px;line-height:1.5;color:var(--text);white-space:pre-wrap;word-break:break-word}
+.mem-card-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border)}
+.mem-card-actions.is-readonly{justify-content:flex-end}
+.mem-card-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mem-card-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Ô chọn nằm trong thẻ: cao 32px, bo viên thuốc, nền --surface-2 sáng hơn thẻ --surface 1 bậc (chuẩn ) */
+#memory-page .mem-card .mem-inline-select{height:32px;min-height:32px;box-sizing:border-box;background-color:var(--surface-2);color:var(--text-2);border:1px solid var(--border);border-radius:var(--radius-pill);padding:0 32px 0 12px;font-size:12.5px;font-weight:500;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+#memory-page .mem-card .mem-inline-select:hover{background-color:var(--surface-3);border-color:var(--border-strong);color:var(--text)}
+#memory-page .mem-card .mem-inline-select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+#memory-page .mem-card-controls .uni-select-menu .uni-labelbtn{height:32px;min-height:32px;min-width:0;padding:0 12px;font-size:12.5px;gap:6px}
+#memory-page .mem-card .uni-select-pop{min-width:100%;width:max-content}
+
+/* Nút thao tác trong thẻ: 100% chuẩn .mini-btn cao 32px, trung tính mặc định (không tô xanh đậm tràn lan trên từng thẻ) */
+.mem-card-btns .mini-btn,.mem-status-actions .mini-btn{height:32px;min-height:32px;padding:0 14px;font-size:12.5px;font-weight:600;border-radius:var(--radius-pill)}
+.mem-card-btns .mini-btn.danger{margin-left:0}
+.mem-card-btns .mem-btn-approve,.mem-status-actions .mem-btn-approve{background:var(--btn-approve-bg);border-color:var(--green-line);color:var(--btn-approve-ink)}
+.mem-card-btns .mem-btn-approve:hover,.mem-status-actions .mem-btn-approve:hover{background:color-mix(in srgb,var(--btn-approve-ink) 7%,var(--btn-approve-bg));border-color:color-mix(in srgb,var(--btn-approve-ink) 20%,var(--green-line));color:var(--btn-approve-ink)}
+.mem-card-btns .mem-btn-save{background:var(--btn-solid-bg);border-color:var(--btn-solid-bg);color:var(--ink-on-solid)}
+.mem-card-btns .mem-btn-save:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--ink-on-solid)}
+#mem-profile-save{background:var(--btn-solid-bg)!important;border-color:var(--btn-solid-bg)!important;color:var(--ink-on-solid)!important}
+#mem-profile-save:hover{background:var(--accent-hover)!important;border-color:var(--accent-hover)!important;color:var(--ink-on-solid)!important}
+
+/* Ô sửa nội dung trong thẻ: nền phẳng cùng thẻ (--bg-elev), viền 1px (chuẩn ) */
+.mem-edit-box{display:flex;flex-direction:column;gap:8px;padding-top:8px;border-top:1px solid var(--border)}
+.mem-edit-box textarea{width:100%;min-height:72px;background:var(--bg-elev);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-md);padding:10px 12px;font-size:13.5px;line-height:1.5;font-family:inherit;resize:vertical}
+.mem-edit-box textarea:hover{border-color:var(--border-strong)}
+.mem-edit-box textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+
+.mem-empty{padding:20px;text-align:center;color:var(--muted);font-size:13px;background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius-md)}
+
+/* Trình đọc & hộp thoại sửa Giới thiệu về Chủ sở hữu dùng chung chuẩn reader.css & dialogs.css của S Core */
+.item-modal-foot #mem-profile-versions-section{flex:1;min-width:0;margin:0}
+#mem-profile-version-diff{scroll-margin-bottom:96px}
+#mem-profile-version-diff[data-hint]{display:none}
+.mem-status-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.mem-status-foot{margin-top:auto;min-height:32px}
+
+/* Hộp thoại Thêm bộ nhớ thủ công (chuẩn Phân hệ 1 DESIGN.md) */
+.mem-create-dialog{max-width:600px;width:100%}
+.mem-create-textarea{min-height:150px;resize:none;overflow:hidden;box-sizing:border-box}
+.mem-create-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.mem-create-grid .form-row{margin-bottom:0}
+.mem-create-grid select{width:100%;height:38px;min-height:38px;border:1px solid var(--field-line);border-radius:var(--radius-sm);background:var(--field-bg);color:var(--field-text);padding:0 32px 0 12px;font-size:13.5px;box-sizing:border-box}
+.mem-create-grid .uni-select-pop{left:0;right:0;width:100%;min-width:0;max-width:none;box-sizing:border-box}
+@media(max-width:640px){.mem-create-grid{grid-template-columns:1fr}}
+#mem-create-submit{background:var(--btn-solid-bg)!important;border-color:var(--btn-solid-bg)!important;color:var(--ink-on-solid)!important}
+#mem-create-submit:hover{background:var(--accent-hover)!important;border-color:var(--accent-hover)!important;color:var(--ink-on-solid)!important}
+#mem-create-cancel.hidden,#mem-create-submit.hidden,#mem-create-modal .modal-actions:not(:has(button:not(.hidden))){display:none}
+
+/* khung và hàng dùng chung lớp của Sao lưu dữ liệu. */
+.mem-section-entries:has(#mem-access:not(.hidden)){overflow:visible}
+#mem-access-list .bk-main{overflow-wrap:anywhere}
+.mem-access-detail{margin-top:8px;overflow-wrap:anywhere}
+.mem-access-detail-list{display:grid;gap:12px;margin:0;padding:0;list-style:none;color:var(--ink-2);font-weight:400}

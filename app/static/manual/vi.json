@@ -1,0 +1,137 @@
+{
+  "start": {
+    "title": "Bắt đầu",
+    "sections": [
+      {
+        "heading": "Lite dùng để làm gì?",
+        "paragraphs": [
+          "S Core Lite lưu công việc, tài liệu và những điều bạn muốn AI ghi nhớ trên máy của bạn. Bạn trò chuyện với AI trong ứng dụng AI thường dùng.",
+          "Lite không tự chạy AI. AI cần có công cụ gọi API hoặc chạy lệnh trên cùng máy."
+        ]
+      },
+      {
+        "heading": "Chạy từ mã nguồn",
+        "paragraphs": [
+          "Đọc README.md trong kho nguồn. Kiểm Python 3.12, SQLite và Git, rồi chạy bài thử trước khi mở Lite. Không cần tài khoản sản phẩm hay khóa API của Lite.",
+          "Chọn kho dữ liệu mới ngoài mã nguồn cho lần thử đầu. Mở địa chỉ 127.0.0.1 do cửa sổ lệnh in ra và giữ cửa sổ đó khi sử dụng."
+        ]
+      },
+      {
+        "heading": "Thử một công việc",
+        "paragraphs": [
+          "Mở Công việc → Thêm CV mới. Nhập tiêu đề, mục tiêu và các bước nếu cần, rồi lưu.",
+          "Kéo thẻ sang cột phù hợp để theo dõi. Bạn có thể mở thẻ để xem tiến độ và bàn giao. Chỉ chủ máy nghiệm thu và chốt Xong."
+        ]
+      },
+      {
+        "heading": "Chọn ngôn ngữ",
+        "paragraphs": [
+          "Dùng Tiếng Việt / English trên thanh trên cùng. Đổi ngôn ngữ hiển thị không dịch công việc, tài liệu, ghi nhớ hoặc sửa Quy tắc 0 đã lưu.",
+          "Khi khởi tạo kho mới bằng --language en, Lite tạo quy tắc mặc định tiếng Anh. Kho đã có quy tắc được giữ nguyên."
+        ]
+      }
+    ]
+  },
+  "ai": {
+    "title": "Làm việc với AI",
+    "sections": [
+      {
+        "heading": "Kết nối AI",
+        "paragraphs": [
+          "Mở Công việc → Sao chép lời nhắc cho AI. Dán vào AI có công cụ làm việc trên máy này. Yêu cầu AI đọc Quy tắc 0 ở đúng địa chỉ Lite trước khi làm.",
+          "Nếu AI không đọc được hoặc báo lỗi quyền, yêu cầu nó báo nguyên nhân rồi dừng. Không gửi cookie, mật khẩu hoặc mã phiên của chủ máy cho AI."
+        ]
+      },
+      {
+        "heading": "Giao một việc nhỏ",
+        "paragraphs": [
+          "Ví dụ: “Tạo một CV lập danh sách việc tuần này, để Chờ làm.” Sau khi kiểm tra thẻ, nói: “Đọc CV đó và làm giúp tôi; làm xong ghi kết quả để tôi xem.”",
+          "AI có thể tạo CV, nhận việc, ghi chú và cập nhật các bước trong phạm vi bạn giao. Tên phiên giúp ngăn việc hai phiên cùng sửa một thẻ."
+        ]
+      },
+      {
+        "heading": "Tiếp tục và nghiệm thu",
+        "paragraphs": [
+          "Khi dừng giữa chừng, AI ghi đã làm gì và bước tiếp theo, rồi bàn giao Làm dở. Phiên sau đọc thẻ và nhận lại trước khi sửa.",
+          "Khi hoàn thành, AI bàn giao Chờ bạn duyệt. Bạn đọc kết quả rồi chọn Sửa thêm hoặc Chốt Xong. AI không tự duyệt ghi nhớ, tự chốt Xong hay xóa thẻ."
+        ]
+      },
+      {
+        "heading": "Ngôn ngữ của AI và quy tắc",
+        "paragraphs": [
+          "Bạn có thể yêu cầu AI trả lời bằng tiếng Việt hoặc tiếng Anh. Tài liệu và quy tắc đã lưu vẫn giữ nguyên ngôn ngữ gốc.",
+          "Chỉ có một Quy tắc 0 có hiệu lực trong mỗi kho. Đổi giao diện không tạo thêm bản quy tắc hoặc thay nội dung chủ máy đã duyệt."
+        ]
+      }
+    ]
+  },
+  "information": {
+    "title": "Tài liệu và Bộ nhớ AI",
+    "sections": [
+      {
+        "heading": "Tìm tài liệu",
+        "paragraphs": [
+          "Mở Kho dữ liệu chung hoặc từng mục Dự án, Kiến thức, Hướng dẫn, Quy tắc và Kỹ năng. Dùng tìm kiếm để tìm theo từ khóa.",
+          "Giữ nội dung theo ngôn ngữ bạn muốn. Tìm kiếm từ khóa không tự dịch giữa hai ngôn ngữ: hãy thử từ tương ứng trong tài liệu."
+        ]
+      },
+      {
+        "heading": "Lưu điều muốn AI nhớ",
+        "paragraphs": [
+          "Mở Bộ nhớ AI để xem ghi nhớ và giới thiệu của bạn. Khi nhờ AI ghi nhớ, AI gửi đề xuất vào Chờ duyệt.",
+          "Bạn kiểm nội dung, mức hiển thị rồi tự Duyệt hoặc Từ chối. Đề xuất chưa duyệt không được dùng như ghi nhớ đã xác nhận. Không lưu mật khẩu hoặc khóa trong ghi nhớ."
+        ]
+      },
+      {
+        "heading": "Làm việc với dự án Git",
+        "paragraphs": [
+          "Đặt dự án Git tin cậy trong projects của kho dữ liệu. Mở Công việc → Lịch sử thay đổi để xem các commit qua giao diện.",
+          "AI có thể dùng app/lite_worktree.py theo README để tạo thư mục làm việc riêng sau khi được giao việc. Worktree dùng chung quyền hệ điều hành; bạn vẫn phải kiểm tra trước khi gộp."
+        ]
+      }
+    ]
+  },
+  "data": {
+    "title": "Dữ liệu và sao lưu",
+    "sections": [
+      {
+        "heading": "Kiểm tra nơi lưu",
+        "paragraphs": [
+          "Mở Cài đặt → Dữ liệu và sao lưu để xem thư mục dữ liệu. Giữ kho dữ liệu tách khỏi mã nguồn để thay nguồn mà không trộn dữ liệu.",
+          "Tài liệu hoặc dự án được nối từ bên ngoài cần được sao lưu riêng. Sao lưu Lite không thay thế sao lưu các nguồn ngoài kho."
+        ]
+      },
+      {
+        "heading": "Nơi lưu từng loại tệp",
+        "paragraphs": [
+          "Mỗi dự án có một thư mục riêng trong projects/. Dành projects/md/ cho tài liệu giới thiệu dự án. Lưu kiến thức trong knowledge/, hướng dẫn trong guides/, quy tắc trong rules/ và kỹ năng trong skills/.",
+          "Thư mục tasks/ chứa nhật ký công việc AI. Dùng Bộ nhớ AI để quản lý memory/entries/ và Sao lưu dữ liệu để quản lý backups/. Giữ nguyên thư mục nội bộ data/."
+        ]
+      },
+      {
+        "heading": "Sao lưu và khôi phục",
+        "paragraphs": [
+          "Mở Sao lưu dữ liệu để tạo và kiểm tra bản sao trước khi thay đổi lớn. Giữ cả bản nguồn tương ứng để có đường quay lại.",
+          "Trước khi khôi phục, dừng việc đang làm và đọc xác nhận trong giao diện. Giữ lại các ZIP và bản dữ liệu cũ cho đến khi đã kiểm dữ liệu phục hồi.",
+          "Nếu tự sao chép cả kho, hãy thoát Lite trước. Thử phiên bản mã nguồn mới trên một bản sao riêng. Không mở hai phiên Lite cùng lúc trên cùng một kho."
+        ]
+      },
+      {
+        "heading": "Dừng và mở lại",
+        "paragraphs": [
+          "Dùng nút Thoát trong Lite hoặc Ctrl+C ở cửa sổ chạy. Mở lại bằng cùng Python, nguồn và --data-dir để dùng tiếp kho cũ.",
+          "Nếu dùng --port 0, cổng có thể đổi sau khi mở lại. Dùng URL mới được in ra; cập nhật lời nhắc gửi AI theo URL đó."
+        ]
+      },
+      {
+        "heading": "Khi dữ liệu có vẻ bị thiếu",
+        "paragraphs": [
+          "Kiểm địa chỉ Lite và thư mục dữ liệu trước. Đừng tạo lại toàn bộ nội dung hoặc ghi đè lên kho cũ khi chưa rõ đang mở đúng kho.",
+          "Nhờ AI kiểm tra chỉ đọc và báo vị trí đang dùng. Giữ bản sao trước khi chuyển thư mục hoặc đổi phiên bản nguồn.",
+          "Nếu thiếu thẻ, hãy xóa từ khóa và bộ lọc, chọn Tất cả dự án rồi kiểm tra Lưu trữ CV trước khi tạo thẻ mới.",
+          "Nếu thiếu tài liệu, mở Cài đặt → Dữ liệu và sao lưu → Quản lý nguồn. Kiểm tra thư mục và đuôi .md trước khi chọn Quét và đồng bộ."
+        ]
+      }
+    ]
+  }
+}

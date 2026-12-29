@@ -1,0 +1,425 @@
+{
+  "package": "lucide-static@0.468.0",
+  "integrity": "sha512-JvpWui2umxRyEVMoETfMzb+qKqibV/sdoqJbKmW1JLdkuhXluJKoO6NqCbvCK/vAbUuH5bTEFD4T6uECsrNcnA==",
+  "brand": {
+    "favicon.svg": "5c33f57af45b03fcb20ec170c4bad23861eb2eeb6134957590d2e598949cf298",
+    "apple-touch-icon.png": "a788bf501470a506291f90e7304d002263bd2ed18d52c3e0e95f857f70f9c9e3"
+  },
+  "symbols": {
+    "i-waypoints": {
+      "icons": [
+        "waypoints"
+      ],
+      "geometry": "559e9eb23a8a44426c1ce363fdf9de1d89ee3f418ff4d2c3d7f2efbdbf89807c"
+    },
+    "i-zoom-in": {
+      "icons": [
+        "zoom-in"
+      ],
+      "geometry": "8ea48b90b75dbd41f2c03b6a5283e30eb373b1dbe2358a4ca9d97a3b2a29f955"
+    },
+    "i-zoom-out": {
+      "icons": [
+        "zoom-out"
+      ],
+      "geometry": "671da870f9fe46ec6496dd4cc573c5b99a3090e6e354b185c9d1b40303d1c7b0"
+    },
+    "i-maximize": {
+      "icons": [
+        "maximize"
+      ],
+      "geometry": "eb43c9c59209b5d059ec41e08a2a25f12b6c0997ed00b0b3f01a0160eef34fa7"
+    },
+    "i-list": {
+      "icons": [
+        "list"
+      ],
+      "geometry": "fd517c57c6a4116d20deb3a007dac9836e0705defacf05fd82f0a55bae7f0ada"
+    },
+    "i-dash": {
+      "icons": [
+        "layout-dashboard"
+      ],
+      "geometry": "fef2a5be1d2132bb3a37b04cc1ae90f0c8db413fda79a65a6f13c745ea57a078"
+    },
+    "i-doc": {
+      "icons": [
+        "lightbulb"
+      ],
+      "geometry": "5aed1004f98996de37cb185f8b8cb77b3affea98f7288067ae838e78dfb680bf"
+    },
+    "i-guide": {
+      "icons": [
+        "book-open-text"
+      ],
+      "geometry": "096ae089bc575017b792e6e6227a29e484d72de44cc9fa2c9763f435df88d8e8"
+    },
+    "i-plug": {
+      "icons": [
+        "plug"
+      ],
+      "geometry": "56a951462b038893bcc4f190919768d97360126923885d486acc8f00b663300e"
+    },
+    "i-archive": {
+      "icons": [
+        "archive"
+      ],
+      "geometry": "eb07cfa816e6db5d266821f5a9fc43977de289f04814e7c920e8e70326261530"
+    },
+    "i-trash": {
+      "icons": [
+        "trash-2"
+      ],
+      "geometry": "ac6da08ede4a0be94ec5e018bfc36fb4c21caab9de82dc837edb4dde061c2ff9"
+    },
+    "i-history": {
+      "icons": [
+        "history"
+      ],
+      "geometry": "ce3448f5aa71ef662bcd208656961548bec71b9279699c3084eb53330df3ae7c"
+    },
+    "i-clock": {
+      "icons": [
+        "clock-4",
+        "clock"
+      ],
+      "geometry": "736d0f31698cf93e8675beed791bf797582d90d66a006d5970745717cb49aa33"
+    },
+    "i-download": {
+      "icons": [
+        "download"
+      ],
+      "geometry": "d6b4234952f17867da6f6cb7b6f2dc4df9b99dc420b7d4ab4172aac2530ab5f0"
+    },
+    "i-eye": {
+      "icons": [
+        "eye"
+      ],
+      "geometry": "76e91b9081b398df3c4038c4539f1197140a5ce2583c3d30dae5cb28d9f89992"
+    },
+    "i-eye-off": {
+      "icons": [
+        "eye-off"
+      ],
+      "geometry": "74544367aa8002db736788598ad3bf9f5e64e2ce2fc2c0918a5ea8bc69a11f13"
+    },
+    "i-user-round": {
+      "icons": [
+        "user-round"
+      ],
+      "geometry": "7da404009f31723e23bf377b55c2edfc222efe12194501941efa8b9ca0bfb765"
+    },
+    "i-edit": {
+      "icons": [
+        "pencil"
+      ],
+      "geometry": "edc44e67ca8ff871161e2c198913e54cd457552061d0ce07b2aae7ede278e5c0"
+    },
+    "i-calendar": {
+      "icons": [
+        "calendar"
+      ],
+      "geometry": "17c0b469e3773e7501e6bb654948d3b47570535c0ae5fc978bf31f8d4ad9a690"
+    },
+    "i-copy": {
+      "icons": [
+        "copy"
+      ],
+      "geometry": "850eeab9e43709d6addbd6342c4ffec5e9b0cff9c893d3bbe26720fdd0f2e5a9"
+    },
+    "i-database-history": {
+      "icons": [
+        "database-backup"
+      ],
+      "geometry": "a8cf6e90a1a0e050351ff669294e5b2ec745b8549ab5b2ef73c9ef1f4d815f79"
+    },
+    "i-undo": {
+      "icons": [
+        "undo"
+      ],
+      "geometry": "cdb974c4e1c8301c5aa37716b8fda3f44953644fa53d90fa4fb9711d7fd921a7"
+    },
+    "i-puzzle": {
+      "icons": [
+        "puzzle"
+      ],
+      "geometry": "36ebe3befede01a0f2269b25e2a523fc1f14c3a94ac145cf07e033f3e5ce9b95"
+    },
+    "i-zap": {
+      "icons": [
+        "zap"
+      ],
+      "geometry": "b0735cdf3810b830c2193816a0e4f3f2fc8938217d949a6e9a2ffa47554aff47"
+    },
+    "i-send": {
+      "icons": [
+        "send"
+      ],
+      "geometry": "1cd8b23c4efff34d359104035516a0ccc0e0ae6cff471bc1dcc6667a66e7a625"
+    },
+    "i-gear": {
+      "icons": [
+        "settings"
+      ],
+      "geometry": "1855b43d152360a9816d2098abcf961557e7957847579aecef83ce0360661851"
+    },
+    "i-power": {
+      "icons": [
+        "power"
+      ],
+      "geometry": "b4594dd609f14eac20907aff821e4e979ceae978fb0f4b14e369da440ca21c44"
+    },
+    "i-link": {
+      "icons": [
+        "link"
+      ],
+      "geometry": "01c3ce6a2c39331becacffcaa322739b7696758463fdeb7ad57c97eb220ca9ee"
+    },
+    "i-sliders": {
+      "icons": [
+        "sliders-horizontal"
+      ],
+      "geometry": "ec50152251085af46290213a1647c976a3f5d5eaefcb35a4aba36e5a6b7d68ff"
+    },
+    "i-theme": {
+      "icons": [
+        "monitor"
+      ],
+      "geometry": "e166eb06f8f4ece1f1d61d27b1435417df9db994674294277725a2a67d184dd0"
+    },
+    "i-plus": {
+      "icons": [
+        "plus"
+      ],
+      "geometry": "92067b1fda987974e378fd73532cfc3218001e1be9d523bc1e5f6be115087337"
+    },
+    "i-board": {
+      "icons": [
+        "list-checks"
+      ],
+      "geometry": "015dec064be828148ac7357bddac295cfbb9506b2b48d1de3c721f89c2f6590f"
+    },
+    "i-folder": {
+      "icons": [
+        "folder"
+      ],
+      "geometry": "d4cc1fa521efc5aacf58f7382396403d0a2e47c45f5d7c1479f6bc23dff4e34a"
+    },
+    "i-refresh": {
+      "icons": [
+        "rotate-cw"
+      ],
+      "geometry": "82ff38136018ad2f0599f1b0bf0ea794da7e2fe9906a3f7a035db4bf3f817912"
+    },
+    "i-server": {
+      "icons": [
+        "server"
+      ],
+      "geometry": "e2ae6bc7e1869b135d4a40f08d1d3cfc17927edf2504e41edc287ea8564e8b8c"
+    },
+    "i-laptop": {
+      "icons": [
+        "laptop"
+      ],
+      "geometry": "f064695128c512bc3776b5fa945aa917dbbd21636199554f78d606db1681c6a7"
+    },
+    "i-menu": {
+      "icons": [
+        "menu"
+      ],
+      "geometry": "1cf07578406a63d8f66c5bae90d49b6d1a9ebd9f3f454fa978b02b4f3af52e51"
+    },
+    "i-search": {
+      "icons": [
+        "search"
+      ],
+      "geometry": "344380c6c4ff0883a9284e77ced8533c6b578e6616db70c81aab4b8e6b84fa79"
+    },
+    "i-circle": {
+      "icons": [
+        "circle"
+      ],
+      "geometry": "077dc4cf3eb13ff3848b833dfac6be7b3c3ab4f99b3ee302b82823f994b82acf"
+    },
+    "i-database": {
+      "icons": [
+        "database"
+      ],
+      "geometry": "5e222b1fc4321f95db13f1f82bed038e17d936a84f75637cc273c98274f98996"
+    },
+    "i-scroll-text": {
+      "icons": [
+        "scroll-text"
+      ],
+      "geometry": "72cf9fe26ef2209d13234b675c2665c3c0cf696a2b3657cf75df3c01489e3b02"
+    },
+    "i-files": {
+      "icons": [
+        "files"
+      ],
+      "geometry": "13958dcb2dc925ff474bb2e4aa73b5125d18b0349e5a1b6cefd790de4614a749"
+    },
+    "i-sparkles": {
+      "icons": [
+        "sparkles"
+      ],
+      "geometry": "4554eb5b22d77f5083773485477ddb481fb6dcd4ed5a43966a1217253a705a13"
+    },
+    "i-hourglass": {
+      "icons": [
+        "hourglass"
+      ],
+      "geometry": "e862c0bec9a862bf89632910bad29456b580e09b6b645293bae817ea75f1e48f"
+    },
+    "i-arrow": {
+      "icons": [
+        "arrow-right"
+      ],
+      "geometry": "361faf4ed3ad130e09521a1f155174eb89422d8a6d51349b79db15d46bed364b"
+    },
+    "i-layers": {
+      "icons": [
+        "layers"
+      ],
+      "geometry": "3bed2d567ba510488efebc3d3ed8531ee6d0e2362c47492e055cb16ce8f4f9e4"
+    },
+    "i-tag": {
+      "icons": [
+        "tag"
+      ],
+      "geometry": "6bfc8a89821f48982aa2002243f064c2d08a654fab117fbdcc3fea8c1e957c98"
+    },
+    "i-check": {
+      "icons": [
+        "circle-check"
+      ],
+      "geometry": "0fddcf9910544734610e279711e89424e15933a044f32edda8c267112ebe76a2"
+    },
+    "i-alert": {
+      "icons": [
+        "triangle-alert"
+      ],
+      "geometry": "efdcae3e8ae9ede7e329b4c81f9b9b2c78ed3de477ed5680fb9a0a86b64a1b8f"
+    },
+    "i-more": {
+      "icons": [
+        "ellipsis"
+      ],
+      "geometry": "dd55b3763a4e4ce81f0a0758dc4678ae243274f696b90e98e7287cc15ec83e9d"
+    },
+    "i-x": {
+      "icons": [
+        "x"
+      ],
+      "geometry": "a7aa80e1f6bfce20b2d4e729e76a239c3d2603dffa3b4ec3c586309de52cc714"
+    },
+    "i-clipboard": {
+      "icons": [
+        "clipboard-list"
+      ],
+      "geometry": "a63962c65649eeded683d69aad9f5ddcf3db1078e7b257731541143dc979a321"
+    },
+    "i-robot": {
+      "icons": [
+        "bot"
+      ],
+      "geometry": "7dfa2712f2b134108704c8bb951be9283ad38d5173e980c9743742e65b016ff8"
+    },
+    "i-lock": {
+      "icons": [
+        "lock"
+      ],
+      "geometry": "12d00232df92d3c94bbfe9148d43ca2c01af65f020c0be1faf0ef6a521ffad54"
+    },
+    "i-unlock": {
+      "icons": [
+        "lock-open"
+      ],
+      "geometry": "901e1ced1cd4551ba5ffc0cfbfd7f8ac7098a0a0c2ef0ebeeef8ee00d6495e3c"
+    },
+    "i-file-text": {
+      "icons": [
+        "file-text"
+      ],
+      "geometry": "4f9d30e3e65b2a1a92802f8f4a052f3df2cf684aa6d3aa0083e71cd4bbc3f192"
+    },
+    "i-folder-open": {
+      "icons": [
+        "folder-open"
+      ],
+      "geometry": "831c199ae55dc2aac4be8221146d14eb69fb08dd7cfd064497327fbb72dda7ea"
+    },
+    "i-rotate-ccw": {
+      "icons": [
+        "rotate-ccw"
+      ],
+      "geometry": "a93eee1ffaeddaf3f831fc5a1561ea13092e9a62b38df189da72575a6747ecb5"
+    },
+    "i-square": {
+      "icons": [
+        "square"
+      ],
+      "geometry": "feed0b52cfc6b24ed7b38baf4037f270ebed451c51ac7469ee95bd91dd8ed10b"
+    },
+    "i-play": {
+      "icons": [
+        "play"
+      ],
+      "geometry": "cfd977305aad64f55e20161f3f07406a204ae4f547812a2d786cb3c15a60c406"
+    },
+    "i-pause": {
+      "icons": [
+        "pause"
+      ],
+      "geometry": "ebd1da3bd5da989a36281e5a9924d4b05c1e11272ef8da226c3344acdbc34b2e"
+    },
+    "i-lightbulb": {
+      "icons": [
+        "lightbulb"
+      ],
+      "geometry": "5aed1004f98996de37cb185f8b8cb77b3affea98f7288067ae838e78dfb680bf"
+    },
+    "i-chevron-down": {
+      "icons": [
+        "chevron-down"
+      ],
+      "geometry": "406360b0a0bde49116373d53d88cf4855713c001f27da79e7bdb3e6717d91a7b"
+    },
+    "i-chevron-up": {
+      "icons": [
+        "chevron-up"
+      ],
+      "geometry": "b0c1bae7a6c1f1b5ebca6e3bdfc6a117a4d575c87acca3b6401d334bf9eb8dca"
+    },
+    "i-devices": {
+      "icons": [
+        "monitor-smartphone"
+      ],
+      "geometry": "4af4f6d3c08c4754a93e88193f225a1609be1e8de635737a6e0525a087597b92"
+    },
+    "i-globe": {
+      "icons": [
+        "globe"
+      ],
+      "geometry": "f9937e2982be4cb0e7381a097479add1d06a495acb9948d3ba30bb4ba413ab62"
+    },
+    "i-chrome": {
+      "icons": [
+        "chrome"
+      ],
+      "geometry": "d177d2be99193ff69e562d883e8b153ebcfd1b43abf489a21e87d32b1f77a7f5"
+    },
+    "i-upload": {
+      "icons": [
+        "upload"
+      ],
+      "geometry": "01b48fbcdc9c89e2e44c38ada701518462f8f9701fa539f3e3d5857a727c4c50"
+    },
+    "i-memory-stick": {
+      "icons": [
+        "memory-stick"
+      ],
+      "geometry": "0ec1d1cf8596f8887e1b615ba70e2b0633d0b610fe5b45d40057badcf4a94f4c"
+    }
+  }
+}

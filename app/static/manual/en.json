@@ -1,0 +1,137 @@
+{
+  "start": {
+    "title": "Get started",
+    "sections": [
+      {
+        "heading": "What is Lite for?",
+        "paragraphs": [
+          "S Core Lite keeps tasks, documents and AI memory on your computer. You continue chatting in your usual AI application.",
+          "Lite does not run an AI for you. Your AI needs tools to call the API or run commands on the same computer."
+        ]
+      },
+      {
+        "heading": "Run from source",
+        "paragraphs": [
+          "Read README.md in the source repository. Check Python 3.12, SQLite and Git, then run the smoke test before opening Lite. No Lite account or API key is required.",
+          "Use a new data directory outside the source for your first trial. Open the 127.0.0.1 address printed in the terminal and keep that terminal running."
+        ]
+      },
+      {
+        "heading": "Try a task",
+        "paragraphs": [
+          "Open Tasks → Add task. Enter a title, a goal and any useful steps, then save.",
+          "Drag the card to the appropriate column. Open it to read progress and handoffs. Only the owner accepts the result and marks a task Done."
+        ]
+      },
+      {
+        "heading": "Choose a language",
+        "paragraphs": [
+          "Use Tiếng Việt / English in the top bar. Changing the display language does not translate saved tasks, documents or memories, or edit Rule 0.",
+          "Starting a new workspace with --language en creates the default rule in English. Existing rules are preserved."
+        ]
+      }
+    ]
+  },
+  "ai": {
+    "title": "Work with AI",
+    "sections": [
+      {
+        "heading": "Connect your AI",
+        "paragraphs": [
+          "Open Tasks → Copy prompt for AI. Paste it into an AI with tools on this computer. Ask it to read Rule 0 at the correct Lite address before working.",
+          "If the AI cannot read the rules or encounters an access error, ask it to report the cause and stop. Do not give it owner cookies, passwords or session credentials."
+        ]
+      },
+      {
+        "heading": "Assign a small task",
+        "paragraphs": [
+          "For example: “Create a task to plan this week and leave it To do.” After reviewing the card, say: “Read that task and work on it. Record the result for me to review.”",
+          "The AI can create tasks, claim work, add notes and update steps within your instructions. Session ownership prevents two sessions from editing the same card together."
+        ]
+      },
+      {
+        "heading": "Resume and review",
+        "paragraphs": [
+          "When stopping partway through, the AI records its progress and next step, then hands the task off as Incomplete. A later session reads and claims the task before editing.",
+          "When finished, the AI hands the task off for your review. Read the result, then request changes or mark it Done. The AI does not approve its own memories, mark tasks Done or delete cards."
+        ]
+      },
+      {
+        "heading": "AI language and rules",
+        "paragraphs": [
+          "You may ask the AI to respond in Vietnamese or English. Saved documents and rules keep their original language.",
+          "Each workspace has one authoritative Rule 0. Switching the interface does not create another authoritative rule or change owner-approved content."
+        ]
+      }
+    ]
+  },
+  "information": {
+    "title": "Documents and AI memory",
+    "sections": [
+      {
+        "heading": "Find a document",
+        "paragraphs": [
+          "Open Shared data or a section such as Projects, Knowledge, Guides, Rules or Skills. Search using keywords.",
+          "Keep your content in the language you prefer. Keyword search does not translate between languages: try the words used in the document."
+        ]
+      },
+      {
+        "heading": "Choose what AI remembers",
+        "paragraphs": [
+          "Open AI memory to see memories and your profile. When you ask an AI to remember something, it sends a proposal for review.",
+          "Check the content and visibility, then approve or reject it yourself. Pending proposals are not treated as confirmed memories. Do not put passwords or keys in memory."
+        ]
+      },
+      {
+        "heading": "Use a Git project",
+        "paragraphs": [
+          "Place trusted Git projects in the data directory’s projects folder. Open Tasks → Git history to view commits in the interface.",
+          "After receiving a task, the AI can use app/lite_worktree.py as documented in README to create a separate working directory. A worktree shares your OS permissions; review changes before merging."
+        ]
+      }
+    ]
+  },
+  "data": {
+    "title": "Data and backups",
+    "sections": [
+      {
+        "heading": "Check the data location",
+        "paragraphs": [
+          "Open Settings → Data and backups to see your data directory. Keep it separate from the source so replacing source files does not mix workspace data.",
+          "Back up externally linked documents and projects separately. Lite backups do not replace backups of sources outside the workspace."
+        ]
+      },
+      {
+        "heading": "Where files belong",
+        "paragraphs": [
+          "Keep each project in its own folder under projects/. Reserve projects/md/ for project descriptions. Keep reusable notes in knowledge/, instructions in guides/, rules in rules/ and skills in skills/.",
+          "The tasks/ folder holds AI work logs. Use AI memory to manage memory/entries/ and Data backups to manage backups/. Leave the internal data/ folder unchanged."
+        ]
+      },
+      {
+        "heading": "Back up and restore",
+        "paragraphs": [
+          "Open Data backups to create and verify a backup before major changes. Keep the corresponding source version so you can return to it.",
+          "Before restoring, stop active work and read the confirmation in the interface. Keep ZIP files and old data until you have verified the restored workspace.",
+          "To copy the entire workspace manually, exit Lite first. Test a new source version on a separate copy. Never run two instances against the same data directory."
+        ]
+      },
+      {
+        "heading": "Stop and reopen",
+        "paragraphs": [
+          "Use Exit in Lite or press Ctrl+C in the terminal. Reopen with the same Python, source and --data-dir to continue using your workspace.",
+          "With --port 0, the port may change on restart. Use the new URL printed in the terminal and update the prompt you give your AI."
+        ]
+      },
+      {
+        "heading": "If data seems missing",
+        "paragraphs": [
+          "First check the Lite address and data directory. Do not recreate everything or overwrite an old workspace before confirming that you opened the correct one.",
+          "Ask the AI to inspect the location without changing it. Keep a backup before moving directories or changing source versions.",
+          "Missing a task? Clear the search and filters, select All projects and check Task archive before creating a replacement.",
+          "Missing a document? Open Settings → Data and backups → Manage sources. Check the folder and .md extension before selecting Scan and sync."
+        ]
+      }
+    ]
+  }
+}

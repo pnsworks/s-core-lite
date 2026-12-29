@@ -1,0 +1,662 @@
+/* Tach hop thoai tao/sua viec, buoc, tro ly AI va bo chon nhan tu tasks.css */
+
+/* hộp thoại */
+.tk-modal.modal-backdrop{padding:20px}
+.tk-modal .modal{width:min(780px,100%)}
+.tk-modal form:not(:has(>.modal-body)){padding:22px 26px 0}
+@keyframes tkShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.tk-shake{animation:tkShake .25s ease}
+#tk-f-title{min-height:38px;resize:none;overflow-y:hidden;line-height:1.45}
+.tk-draft-banner{background:transparent;border:1px dashed var(--focus-line);color:var(--ink);border-radius:12px;padding:8px 14px;font-size:12.5px;margin-bottom:14px}
+.tk-draft-head{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--heading-ink);font-size:12.5px;font-weight:600;cursor:pointer;user-select:none}
+.tk-draft-head::-webkit-details-marker{display:none}
+.tk-draft-sum-left{display:inline-flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.tk-draft-sum-right{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+.tk-draft-toggle-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:0;
+  border:1px solid var(--btn-line)!important;
+  background:var(--btn-bg)!important;
+  color:var(--btn-ink)!important;
+  border-radius:var(--radius-pill,999px)!important;
+  padding:4px 12px!important;
+  font-size:12px!important;
+  font-weight:600!important;
+  line-height:1.35!important;
+  cursor:pointer;
+  transition:all .18s ease!important;
+}
+.tk-draft-head:hover .tk-draft-toggle-btn{
+  background:var(--btn-bg-hover)!important;
+  border-color:var(--btn-line-strong)!important;
+  color:var(--btn-ink-strong)!important;
+}
+.tk-draft-collapse-caret{display:inline-flex;align-items:center;margin:0 0 0 5.5px;line-height:1;transition:transform .18s ease}
+.tk-draft-collapse-caret .ico{width:13px;height:13px;stroke-width:2}
+.tk-draft-banner[open] .tk-draft-collapse-caret{transform:rotate(180deg);color:var(--caret-open)}
+.tk-draft-list{display:flex;flex-direction:column;gap:6px;max-height:92px;overflow-y:auto;margin-top:8px;padding-right:2px}
+.tk-draft-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 10px;border-radius:10px;background:var(--row-bg);border:1px solid var(--line-subtle);transition:border-color .15s ease,background-color .15s ease;flex-shrink:0}
+.tk-draft-item:hover{border-color:var(--emphasis-line);background:var(--hover-bg-strong)}
+.tk-draft-item.is-active{border-color:var(--selected-solid);background:var(--row-bg-alt)}
+.tk-draft-using{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:650;color:var(--state-ok-ink);background:var(--green-soft);border:1px solid var(--green-line);white-space:nowrap}
+.tk-draft-using .ico{width:13px;height:13px;stroke-width:2}
+.tk-draft-info{flex:1;min-width:0;display:flex;align-items:baseline;gap:6px;cursor:pointer;overflow:hidden}
+.tk-draft-idx{color:var(--helper-ink);font-size:12px;font-weight:600;flex:none}
+.tk-draft-title{font-size:13px;font-weight:650;color:var(--heading-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tk-draft-info:hover .tk-draft-title{color:var(--link-ink);text-decoration:underline;text-underline-offset:2px}
+.tk-draft-time{color:var(--ink-faint);font-size:11.5px;white-space:nowrap;flex:none;font-variant-numeric:tabular-nums;margin-right:4px}
+.tk-draft-btns{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto}
+.tk-draft-banner [data-tk="draft-clear"],
+.tk-draft-banner [data-tk="draft-clear-all"],
+.tk-draft-banner .mini-btn.danger{
+  border:1px solid var(--btn-line)!important;
+  background:var(--btn-bg)!important;
+  color:var(--btn-ink)!important;
+  border-radius:var(--radius-pill,999px)!important;
+  padding:4px 12px!important;
+  font-size:12px!important;
+  font-weight:600!important;
+  box-shadow:none!important;
+  cursor:pointer;
+  transition:all .18s ease!important;
+}
+.tk-draft-banner [data-tk="draft-clear"]:hover,
+.tk-draft-banner [data-tk="draft-clear-all"]:hover,
+.tk-draft-banner .mini-btn.danger:hover{
+  background:var(--btn-delete-bg-hover)!important;
+  border-color:var(--btn-delete-line-hover)!important;
+  color:var(--btn-delete-ink)!important;
+}
+.tk-draft-banner [data-tk="draft-clear"]:active,
+.tk-draft-banner [data-tk="draft-clear-all"]:active,
+.tk-draft-banner .mini-btn.danger:active{
+  transform:scale(.97)!important;
+}
+.tk-draft-banner .mini-btn[data-tk="draft-load"]{
+  border-radius:var(--radius-pill,999px)!important;
+  padding:4px 12px!important;
+  font-size:12px!important;
+  font-weight:600!important;
+  cursor:pointer;
+}
+.tk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.tk-steps{display:grid;gap:8px}
+.tk-step{display:flex;align-items:center;gap:8px}
+.tk-step .tk-step-grip{margin:0;display:flex;align-items:center;justify-content:center;flex:none}
+.tk-step input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--state-ok-ink);margin:0}
+.tk-step input[type=text],.tk-step textarea{flex:1;min-width:0;min-height:38px;resize:none;overflow-y:hidden;font-family:inherit;font-size:13px;line-height:1.45;padding:8px 12px;border:1px solid var(--field-line);border-radius:var(--radius-md);background:var(--field-bg);color:var(--field-text);box-sizing:border-box}
+.tk-step input[type=text]:focus,.tk-step textarea:focus{border-color:var(--focus-line);box-shadow:0 0 0 3px var(--focus-ring);outline:none}
+.tk-step .mini-btn{flex:none;margin:0;display:inline-flex;align-items:center;justify-content:center}
+.tk-handoff-tools{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tk-log{display:grid;gap:6px;max-height:210px;overflow:auto;font-size:12.5px;color:var(--ink-2);border:1px solid var(--card-line);border-radius:var(--radius-md,12px);background:var(--card-sunken-bg);padding:10px}
+.tk-log div{display:grid;grid-template-columns:128px 1fr;gap:10px;line-height:1.5}
+.tk-log time{color:var(--ink-faint)}
+.tk-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center;margin:0;padding:14px 20px;flex-shrink:0;background:var(--dialog-foot-bg);border-top:1px solid var(--divider)}
+.tk-actions:not(:has(button:not(.hidden))){display:none}
+#tk-form:not(:has(>.modal-body)):not(:has(.tk-actions button:not(.hidden))){padding-bottom:6px}
+.tk-actions .tk-spacer{margin-right:auto;display:flex;gap:8px;flex-wrap:wrap}
+/* chọn Dự án thì khóa ô Nhãn, chỉ cho chọn Nhãn khi Dự án bỏ trống */
+.tk-form-labelmenu.is-disabled>.tk-form-labelbtn{opacity:.48;cursor:not-allowed;pointer-events:none}
+
+@media (max-width:720px){
+  .tk-grid{grid-template-columns:1fr}
+  .tk-log div{grid-template-columns:1fr;gap:0}
+  .tk-modal form{padding:18px 16px 0}
+}
+
+/* đợt 31: menu xổ xuống thông minh (có nút ✕ xóa từng mục gợi ý, tắt lịch sử trình duyệt) */
+.tk-combo{position:relative;display:flex;align-items:center}
+.tk-combo input{width:100%;padding-right:34px!important}
+.tk-combo-arrow{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--helper-ink);cursor:pointer;padding:4px 6px;font-size:12px;line-height:1;border-radius:6px}
+.tk-combo-arrow:hover{color:var(--ink);background:var(--hover-bg)}
+.tk-combo-menu{position:absolute;left:0;right:0;top:calc(100% + 5px);z-index:80;max-height:220px;overflow-y:auto;background:var(--row-bg-alt);border:1px solid var(--line-emphasis);border-radius:12px;padding:5px;box-shadow:0 12px 28px var(--shade-45);display:grid;gap:2px}
+.tk-combo-menu.hidden{display:none}
+.tk-combo-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:13.5px;color:var(--ink)}
+.tk-combo-item:hover{background:var(--emphasis-bg);color:var(--link-ink)}
+.tk-combo-pick{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:0;cursor:pointer}
+.tk-combo-del{flex:none;width:22px;height:22px;border-radius:6px;border:0;background:transparent;color:var(--helper-ink);font-size:14px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.tk-combo-del:hover{background:var(--red-soft);color:var(--state-err-ink)}
+.tk-combo-empty{padding:8px 10px;font-size:12.5px;color:var(--helper-ink);text-align:center}
+
+/* hộp Chi tiết / Thêm công việc: kéo thả thứ tự bước, nút ✕ và ô tick tròn đồng bộ */
+.tk-step{gap:10px;border-radius:999px;transition:background .12s,box-shadow .12s}
+.tk-step-grip{flex:none;width:22px;height:38px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink-faint);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:999px;font-size:15px;font-weight:700;letter-spacing:-3px;line-height:1}
+.tk-step-grip:hover,.tk-step-grip:focus-visible{color:var(--ink);background:var(--hover-bg)}
+.tk-step-dragging{background:var(--emphasis-bg);box-shadow:0 8px 22px var(--shade-40);position:relative;z-index:2}
+.tk-steps-sorting,.tk-steps-sorting *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.tk-step .mini-btn[data-tk=step-del]{width:38px;height:38px;min-width:38px;padding:0;border-radius:50%;justify-content:center;flex:none;font-size:14px;line-height:1}
+.tk-step input[type=checkbox]{appearance:none;-webkit-appearance:none;box-sizing:border-box;padding:0;width:22px!important;min-width:22px;height:22px;flex:none;border-radius:50%;border:1.5px solid var(--line-emphasis);background:var(--bg-elev);cursor:pointer;display:inline-grid;place-content:center;margin:0;transition:background .12s,border-color .12s}
+.tk-step input[type=checkbox]::after{content:"";width:10px;height:6px;border-left:2px solid var(--step-check-line);border-bottom:2px solid var(--step-check-line);transform:rotate(-45deg) translate(1px,-1px) scale(0);transition:transform .12s}
+.tk-step input[type=checkbox]:checked{background:var(--state-ok-dot);border-color:var(--state-ok-line)}
+.tk-step input[type=checkbox]:checked::after{transform:rotate(-45deg) translate(1px,-1px) scale(1)}
+.tk-step input[type=checkbox]:hover{border-color:var(--state-ok-line)}
+.tk-step-warn{margin-top:6px}
+.tk-combo-arrow{width:26px;height:26px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;right:8px}
+.tk-combo-del{border-radius:50%}
+.tk-extra>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid var(--btn-line);background:var(--btn-bg);color:var(--btn-ink);font-size:13px;font-weight:600;cursor:pointer;margin:2px 0 16px;transition:background .15s,border-color .15s,color .15s}
+.tk-extra>summary:hover{background:var(--btn-bg-hover);border-color:var(--btn-line-strong);color:var(--btn-ink-strong)}
+.tk-extra>summary::-webkit-details-marker{display:none}
+.tk-extra>summary::after{content:"";flex:none;width:13px;height:13px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .18s ease}
+.tk-extra[open]>summary::after{transform:rotate(180deg);background:var(--caret-open)}
+.tk-extra>summary:focus-visible{outline:2px solid var(--focus-line);outline-offset:3px}
+.tk-combo-arrow{font-size:0;color:var(--ink-2)}
+.tk-combo-arrow::before{content:"";width:7px;height:7px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg) translate(-1px,-1px)}
+@media (max-width:640px){.tk-step{gap:6px}.tk-step-grip{width:26px}}
+
+
+/* CV-63b: kéo thả mượt, hàng nổi rõ, tay nắm 9 chấm to hơn */
+.tk-step{border-radius:18px;position:relative}
+.tk-step-grip{width:34px;height:42px;border-radius:14px;color:var(--helper-ink);cursor:grab;font-size:0;letter-spacing:0}
+.tk-step-grip svg{display:block;width:18px;height:18px;pointer-events:none}
+.tk-step-grip:hover,.tk-step-grip:focus-visible{color:var(--link-ink);background:var(--emphasis-bg)}
+.tk-step:has(.tk-step-grip:hover){background:var(--hover-bg)}
+.tk-step-grip:active{cursor:grabbing}
+.tk-step-dragging{background:var(--row-bg-alt)!important;box-shadow:0 0 0 1.5px var(--emphasis-solid),0 16px 34px var(--shade-55)!important;z-index:30;opacity:1;will-change:transform}
+.tk-step-dragging .tk-step-grip{color:var(--link-ink);background:var(--emphasis-bg);cursor:grabbing}
+.tk-step-dragging input[type=text]{border-color:var(--emphasis-line)}
+.tk-steps-sorting{cursor:grabbing}
+.tk-steps-sorting .tk-step:not(.tk-step-dragging){opacity:.78}
+@media (max-width:640px){.tk-step-grip{width:36px}}
+
+/* Trợ lý lập thẻ - dùng 100% biến CSS bộ gốc của hệ thống */
+.tk-assistant-box{padding:10px 14px;background:transparent;border:1px dashed var(--focus-line);border-radius:12px;margin-bottom:14px}
+.tk-assistant-box label{font-weight:650;color:var(--label-ink)!important;display:flex;align-items:center;gap:6px;margin-bottom:8px;font-size:13px}
+.tk-assistant-box label .ico{width:16px;height:16px;color:var(--emphasis-solid);stroke-width:2;vertical-align:middle;flex:none}
+.tk-assistant-row{display:flex;gap:8px;align-items:flex-start;width:100%}
+.form-row .tk-assistant-row textarea, .tk-assistant-row textarea,
+.form-row .tk-assistant-row input, .tk-assistant-row input{flex:1 1 auto;min-width:0;width:auto;min-height:38px;padding:8px 12px;font-size:13px;font-family:inherit;line-height:1.4;resize:none;overflow-y:hidden}
+.form-row .tk-assistant-row select, .tk-assistant-row select{flex:0 0 auto!important;width:auto!important;min-width:110px!important;max-width:160px!important;height:38px!important;padding:0 28px 0 14px!important;font-size:12.5px!important;font-weight:600!important;border:1px solid var(--field-line)!important;border-radius:var(--radius-sm,10px)!important;background-color:var(--field-alt-bg)!important;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238b95a5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>")!important;background-repeat:no-repeat!important;background-position:right 10px center!important;background-size:16px 16px!important;-webkit-appearance:none!important;-moz-appearance:none!important;appearance:none!important;color:var(--field-text-2)!important;cursor:pointer;box-shadow:none!important;transition:all .18s ease!important}
+.form-row .tk-assistant-row select:hover, .tk-assistant-row select:hover{border-color:var(--field-line-hover)!important;background-color:var(--field-alt-bg-hover)!important;color:var(--field-text)!important}
+.form-row .tk-assistant-row select:focus, .tk-assistant-row select:focus{border-color:var(--focus-line)!important;box-shadow:0 0 0 3px var(--focus-ring)!important;outline:none!important}
+.form-row .tk-assistant-row select option{background:var(--row-bg);color:var(--ink)}
+.tk-assistant-row button, .tk-assistant-row .mini-btn{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto!important;white-space:nowrap!important;height:38px!important;padding:0 14px!important;border:1px solid var(--btn-line)!important;border-radius:var(--radius-pill,999px)!important;background:var(--btn-bg)!important;color:var(--btn-ink)!important;font-size:12.5px!important;font-weight:600!important;box-shadow:none!important;transition:all .18s ease!important}
+.tk-assistant-row button .ico, .tk-assistant-row .mini-btn .ico{width:14px;height:14px;color:currentColor;stroke-width:2;flex:none}
+.tk-assistant-row button:hover, .tk-assistant-row .mini-btn:hover{background:var(--btn-bg-hover)!important;border-color:var(--btn-line-strong)!important;color:var(--btn-ink-strong)!important}
+.tk-assistant-row .tk-btn-assistant-stop,
+.tk-btn-assistant-stop{background:var(--btn-bg)!important;color:var(--btn-ink)!important;border:1px solid var(--btn-line)!important;border-radius:var(--radius-pill,999px)!important}
+.tk-assistant-row .tk-btn-assistant-stop:hover,
+.tk-btn-assistant-stop:hover{background:var(--btn-delete-bg-hover)!important;border-color:var(--btn-delete-line-hover)!important;color:var(--btn-delete-ink)!important}
+.tk-assistant-box .helper{margin-top:6px;font-size:11.5px;display:block;color:var(--state-ok-ink)!important;font-weight:500}
+.tk-assistant-box .helper.tk-ok{color:var(--state-ok-ink)!important;font-weight:500}
+.tk-assistant-box .helper.tk-err{color:var(--state-err-ink)!important;font-weight:normal}
+.tk-sensitive-banner{padding:8px 10px;background:var(--notice-warn-bg);border:1px solid var(--notice-warn-line);border-radius:var(--radius-sm,6px);color:var(--notice-warn-ink);font-size:12px;margin-bottom:10px}
+.tk-quick-assist-wrap{margin-top:4px;display:flex;justify-content:flex-end}
+.tk-quick-assist-btn{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:3px 10px;border-radius:999px;background:var(--btn-suggest-bg);color:var(--btn-suggest-ink);border:1px solid var(--emphasis-line)}
+.tk-quick-assist-btn .ico{width:12px;height:12px;color:currentColor;stroke-width:2;flex:none}
+.tk-quick-assist-btn:hover{background:var(--btn-solid-bg);color:var(--ink-on-solid)}
+
+/* Tách Dự án và Phân loại, nhãn tương tự và pill dự án */
+.tk-cat-similar-hint{margin-top:4px;font-size:12px;color:var(--link-ink);display:flex;align-items:center;gap:6px}
+.tk-cat-similar-hint .hint-txt{color:var(--helper-ink);font-size:11.5px}
+.tk-cat-similar-hint .tk-cat-match-btn{font-size:11px;padding:2px 8px;border-radius:var(--radius-pill,999px);background:var(--btn-suggest-bg);border:1px solid var(--emphasis-line);color:var(--btn-suggest-ink);cursor:pointer}
+.tk-cat-similar-hint .tk-cat-match-btn:hover{background:var(--btn-solid-bg);color:var(--ink-on-solid)}
+/* Auto-expand textarea trong modal công việc */
+.modal textarea {
+  box-sizing: border-box;
+  resize: none;
+  overflow-y: hidden;
+  line-height: 1.45;
+}
+.modal #tk-f-hand {
+  min-height: 44px;
+  max-height: 380px;
+  overflow-y: hidden;
+  resize: none;
+}
+.modal #tk-f-links {
+  min-height: 38px;
+  max-height: 200px;
+  overflow-y: hidden;
+  resize: none;
+}
+
+/* Phân vai Đội AI tự động */
+.tk-team-roles-wrap{grid-column:1 / -1;padding:12px 14px;background:var(--emphasis-bg);border:1px dashed var(--emphasis-line);border-radius:var(--radius-md,10px);margin-top:0;margin-bottom:14px}
+.tk-team-roles-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.tk-team-roles-grid .form-row{margin-bottom:0}
+.tk-team-roles-grid select{
+  width:100%!important;
+  height:38px!important;
+  padding:0 32px 0 14px!important;
+  font-size:13px!important;
+  font-weight:600!important;
+  border:1px solid var(--field-line)!important;
+  border-radius:var(--radius-sm,10px)!important;
+  background-color:var(--field-alt-bg)!important;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238b95a5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>")!important;
+  background-repeat:no-repeat!important;
+  background-position:right 12px center!important;
+  background-size:16px 16px!important;
+  -webkit-appearance:none!important;
+  -moz-appearance:none!important;
+  appearance:none!important;
+  color:var(--field-text)!important;
+  cursor:pointer;
+  box-shadow:none!important;
+  transition:border-color .18s ease, background-color .18s ease, box-shadow .18s ease!important;
+}
+.tk-team-roles-grid select:hover{
+  border-color:var(--field-line-hover)!important;
+  background-color:var(--field-alt-bg-hover)!important;
+  color:var(--field-text)!important;
+}
+.tk-team-roles-grid select:focus{
+  border-color:var(--focus-line)!important;
+  background-color:var(--field-alt-bg)!important;
+  box-shadow:0 0 0 3px var(--focus-ring)!important;
+  outline:none!important;
+}
+.tk-team-roles-grid select option{
+  background:var(--row-bg);
+  color:var(--ink);
+}
+@media (max-width:720px){
+  .tk-team-roles-grid{grid-template-columns:1fr}
+}
+
+/* Đồng bộ viền và hover cho các ô và nút trong modal */
+.tk-modal .form-row input,
+.tk-modal .form-row textarea,
+.tk-modal .form-row select{
+  transition:border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+.tk-modal .form-row input:hover:not(:disabled):not(:focus),
+.tk-modal .form-row textarea:hover:not(:disabled):not(:focus),
+.tk-modal .form-row select:hover:not(:disabled):not(:focus){
+  border-color:var(--field-line-hover);
+}
+.tk-step input[type=text],
+.tk-step textarea{
+  transition:border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+.tk-step input[type=text]:hover:not(:focus),
+.tk-step textarea:hover:not(:focus){
+  border-color:var(--field-line-hover);
+}
+.tk-step .mini-btn[data-tk=step-del]{
+  transition:all .18s ease;
+}
+.tk-step .mini-btn[data-tk=step-del]:hover{
+  background:var(--btn-delete-bg-hover)!important;
+  border-color:var(--btn-delete-line-hover)!important;
+  color:var(--btn-delete-ink)!important;
+}
+
+/* Đồng bộ bộ Nhãn hệ thống sang Kanban */
+.tk-toolbar-labels {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tk-toolbar .uni-labelbtn {
+  height: var(--toolbar-h, 38px);
+  border-radius: var(--toolbar-radius, var(--radius-sm, 10px));
+  padding: 0 14px;
+  font-size: var(--toolbar-font-size, 13px);
+  font-weight: var(--toolbar-font-weight, 500);
+  border: 1px solid var(--toolbar-border, var(--line-subtle));
+  background: var(--toolbar-bg, var(--surface));
+  color: var(--toolbar-color, var(--text-2));
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.tk-toolbar .uni-labelbtn:hover {
+  border-color: var(--toolbar-hover-border, var(--line-emphasis));
+  background: var(--toolbar-hover-bg, var(--row-bg));
+  color: var(--toolbar-hover-color, var(--text));
+}
+.tk-toolbar .uni-labelbtn.on {
+  border-color: var(--chip-info-line);
+  color: var(--chip-info-ink);
+  background: var(--chip-info-bg);
+  font-weight: var(--toolbar-font-weight, 500);
+}
+.tk-toolbar .uni-labelmenu {
+  position: relative;
+  display: inline-block;
+}
+.tk-toolbar .uni-select-menu .uni-labelbtn {
+  white-space: nowrap;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 140px;
+}
+.tk-toolbar .uni-select-pop {
+  width: max-content !important;
+  min-width: 100% !important;
+  max-width: min(340px, 90vw) !important;
+  padding: 6px !important;
+  gap: 3px !important;
+  border-radius: var(--radius-md, 12px) !important;
+}
+:root[data-theme="light"] .tk-toolbar .uni-select-pop {
+  box-shadow: 0 12px 32px var(--shade-12) !important;
+}
+.tk-toolbar .uni-select-pop .uni-select-item {
+  justify-content: flex-start !important;
+  padding: 7px 10px !important;
+  border-radius: var(--radius-sm, 8px) !important;
+  gap: 8px !important;
+  width: auto !important;
+}
+.tk-toolbar .uni-select-pop .uni-check {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 16px !important;
+  width: 16px !important;
+  min-width: 16px !important;
+  max-width: 16px !important;
+  text-align: center !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+.tk-toolbar .uni-select-pop .uni-check .ico {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
+}
+.tk-toolbar .uni-select-pop .uni-item-text {
+  flex: 0 0 auto !important;
+  min-width: max-content !important;
+  width: auto !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+.tk-toolbar .uni-labelmenu-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 120;
+  width: 320px;
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-line-strong);
+  border-radius: 12px;
+  box-shadow: 0 12px 36px var(--shade-45);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tk-toolbar .uni-pop-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+.tk-toolbar .uni-pop-row span {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tk-toolbar .uni-pop-row b {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 11.5px;
+  font-weight: 500;
+  font-style: normal;
+  color: var(--helper-ink);
+  flex-shrink: 0;
+}
+.tk-pill.tk-pill-tag {
+  border-color: color-mix(in srgb, var(--tag, var(--emphasis-solid)) 40%, var(--line-subtle));
+  background: color-mix(in srgb, var(--tag, var(--emphasis-solid)) 12%, var(--row-bg));
+  color: var(--ink);
+  gap: 6px;
+}
+.tk-tag-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+}
+.tk-combo-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.tk-combo-tag-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.tk-combo-foot {
+  border-top: 1px solid var(--divider);
+  margin-top: 4px;
+  padding-top: 6px;
+}
+.tk-btn-combo-manage {
+  width: 100%;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Bộ chọn Nhãn trong form Tạo/Sửa thẻ theo đúng chuẩn Hình 1 */
+.tk-form-labelmenu {
+  position: relative;
+  width: 100%;
+}
+.tk-form-labelbtn {
+  width: 100%;
+  height: 42px;
+  border-radius: 12px !important;
+  background: var(--chip-bg) !important;
+  border: 1px solid var(--chip-line) !important;
+  color: var(--chip-ink-strong) !important;
+  padding: 0 14px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  transition: all .18s ease;
+}
+.tk-form-labelbtn::-webkit-details-marker {
+  display: none;
+}
+.tk-form-labelbtn:hover {
+  background: var(--row-bg-alt) !important;
+  border-color: var(--line-emphasis) !important;
+}
+.tk-form-labelmenu[open] > .tk-form-labelbtn {
+  border-color: var(--emphasis-solid) !important;
+  background: var(--row-bg-alt) !important;
+  box-shadow: 0 0 0 3px var(--emphasis-bg) !important;
+}
+.tk-form-labelbtn .uni-caret {
+  margin-left: auto;
+  color: var(--helper-ink);
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  transition: transform .18s ease;
+  user-select: none;
+  pointer-events: none;
+}
+.tk-form-labelbtn .uni-caret .ico {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2;
+}
+.tk-form-labelmenu[open] > .tk-form-labelbtn .uni-caret {
+  transform: rotate(180deg);
+  color: var(--caret-open);
+}
+.tk-form-tag-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tk-form-tag-label .ico {
+  width: 16px;
+  height: 16px;
+  color: var(--helper-ink);
+  flex: none;
+}
+.tk-form-tag-label .tk-tag-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.tk-form-labelpop {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  width: 100%;
+  z-index: 150;
+  box-sizing: border-box;
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-line-strong);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px var(--shade-50);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+}
+.tk-form-labelpop .uni-labelmenu-list {
+  max-height: 190px !important;
+  overflow-y: auto !important;
+}
+.tk-form-labelmenu.tk-dropup .tk-form-labelpop {
+  top: auto !important;
+  bottom: calc(100% + 6px) !important;
+  box-shadow: 0 -16px 40px var(--shade-50) !important;
+}
+.tk-form-tag-item {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: var(--ink);
+  transition: background .12s;
+  user-select: none;
+}
+.tk-form-tag-item:hover {
+  background: var(--row-bg-alt);
+}
+.tk-form-tag-item.tk-selected {
+  background: var(--emphasis-bg);
+  color: var(--link-ink);
+  font-weight: 600;
+}
+.tk-form-tag-item i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--tag, var(--muted));
+}
+.tk-form-tag-item span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tk-form-tag-item b {
+  font-size: 11.5px;
+  color: var(--helper-ink);
+  font-weight: 600;
+  margin-left: auto;
+}
+
+/* Modal Quản lý nhãn luôn nổi lên trên cùng (2200 > 1000) */
+#task-label-mgr.uni-modal-backdrop,
+#label-mgr.uni-modal-backdrop,
+.uni-modal-backdrop {
+  z-index: 2200 !important;
+}
+
+/* Hộp thoại xác nhận thao tác luôn nổi trên tất cả các modal (3000 > 2200 > 1000) */
+#action-dialog-backdrop {
+  z-index: 3000 !important;
+}
+
+/* menu chọn AI soạn thẻ dùng menu chung; bảng chọn rộng đúng bằng nút */
+.tk-assistant-row .uni-select-menu{flex:0 0 auto;width:auto;min-width:108px;position:relative}
+.tk-assistant-row .uni-select-menu > summary,
+.tk-assistant-row .uni-select-menu > summary.uni-labelbtn{width:100%;height:38px;min-height:38px;padding:0 14px;box-sizing:border-box;border-radius:var(--radius-pill,999px)!important;background:var(--btn-bg)!important;border:1px solid var(--btn-line)!important;color:var(--btn-ink)!important;font-size:12.5px;font-weight:600;gap:8px;justify-content:space-between}
+.tk-assistant-row .uni-select-menu > summary.uni-labelbtn:hover{background:var(--btn-bg-hover)!important;border-color:var(--btn-line-strong)!important;color:var(--btn-ink-strong)!important}
+.tk-assistant-row .uni-select-pop{min-width:0;width:100%;box-sizing:border-box}
+
+/* biểu tượng bản nháp dùng SVG của bộ, không dùng ký tự unicode */
+.tk-draft-title-line{display:inline-flex;align-items:center;gap:6px}
+.tk-draft-title-line .ico{width:15px;height:15px;stroke-width:2;flex:none}
+
+/* hàng chọn Dự án, Ưu tiên, Phụ trách cùng kiểu menu chung */
+.tk-form-tag-item.uni-select-item{padding:7px 10px;gap:8px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.tk-form-tag-item.uni-select-item:hover{background:var(--hover-bg-strong);color:var(--ink)}
+.tk-form-tag-item.uni-select-item.is-selected{background:var(--selected-bg);color:var(--selected-ink);font-weight:600}
+.tk-form-tag-item.uni-select-item .uni-item-text{flex:0 0 auto;min-width:0;overflow:visible;text-overflow:clip}
+
+/* hàng nhãn cùng kiểu menu chung, giữ chấm màu và số đếm bên phải */
+.tk-form-tag-item.uni-select-item > i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--tag,var(--muted))}
+.tk-form-tag-item.uni-select-item > b{margin-left:auto;font-size:11.5px;font-weight:500;color:var(--helper-ink)}
+.tk-form-tag-item.uni-select-item.is-selected > b{color:var(--selected-ink)}
+
+/* số thứ tự bước theo vị trí (bộ đếm CSS), kéo thả đổi chỗ thì số tự đổi theo */
+.tk-steps{counter-reset:tkstep}
+.tk-step{counter-increment:tkstep}
+.tk-step-grip{order:-1}
+.tk-step::before{content:counter(tkstep);flex:none;width:20px;text-align:center;font-size:13px;font-weight:600;line-height:1;color:var(--helper-ink);font-variant-numeric:tabular-nums}
+
+/* Đồng bộ ô gõ trong hộp thoại Công việc về kiểu bo truyền thống cũ (như dialogs.css) */
+.tk-modal .form-row input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not(.uni-labelmenu-search):not(.uni-pop-search),
+.tk-modal .form-row textarea,
+.tk-modal .tk-assistant-row input,
+.tk-modal .tk-assistant-row textarea,
+.tk-modal .tk-step input[type=text],
+.tk-modal .tk-step textarea{border:1px solid var(--field-line);border-radius:var(--radius-md,12px);background:var(--field-bg);color:var(--field-text);transition:border-color .18s ease,background-color .18s ease,box-shadow .18s ease}
+.tk-modal .form-row input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not(.uni-labelmenu-search):not(.uni-pop-search):hover:not(:disabled):not(:focus),
+.tk-modal .form-row textarea:hover:not(:disabled):not(:focus),
+.tk-modal .tk-assistant-row input:hover:not(:disabled):not(:focus),
+.tk-modal .tk-assistant-row textarea:hover:not(:disabled):not(:focus),
+.tk-modal .tk-step input[type=text]:hover:not(:focus),
+.tk-modal .tk-step textarea:hover:not(:focus){border-color:var(--field-line-hover)}
+.tk-modal .form-row input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not(.uni-labelmenu-search):not(.uni-pop-search):focus,
+.tk-modal .form-row textarea:focus,
+.tk-modal .tk-assistant-row input:focus,
+.tk-modal .tk-assistant-row textarea:focus,
+.tk-modal .tk-step input[type=text]:focus,
+.tk-modal .tk-step textarea:focus{outline:none;border-color:var(--focus-line);box-shadow:0 0 0 2px var(--focus-ring)}
+/* Thu gọn chiều cao các ô nhập trong cửa sổ Thẻ CV cho cân đối với các nút và ô chọn bên cạnh */
+.tk-modal .form-row textarea{padding:8px 12px;line-height:1.5}
+.tk-modal #tk-assistant-input,.tk-modal #tk-f-title{min-height:40px;padding:9px 12px;line-height:1.45}
+
+/* danh sách bước gom vào một khung; đường kẻ thẳng giữa các bước; ô chữ chỉ hiện viền khi rê hoặc gõ (như .lm-name) */
+.tk-steps{gap:0;padding:2px 8px;border:1px solid var(--card-line);border-radius:var(--radius-md,12px);background:var(--card-bg)}
+.tk-steps:empty{display:none}
+.tk-steps .tk-step{padding:7px 0;border-radius:0}
+.tk-steps .tk-step:has(.tk-step-grip:hover){background:transparent}
+.tk-steps .tk-step+.tk-step::after{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--divider);pointer-events:none}
+.tk-steps .tk-step.tk-step-dragging{border-radius:var(--radius-md,12px)}
+.tk-steps .tk-step.tk-step-dragging::after{display:none}
+.tk-steps .tk-step-grip:hover,.tk-steps .tk-step-dragging .tk-step-grip{background:transparent}
+.tk-modal .form-row .tk-steps .tk-step textarea:not(:focus){border-color:transparent;background:transparent}
+.tk-modal .form-row .tk-steps .tk-step textarea:hover:not(:focus){border-color:var(--field-line-hover)}
